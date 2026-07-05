@@ -4,7 +4,10 @@ import numpy as np
 import pickle
 import json
 from dotenv import load_dotenv
-
+import sys
+import os
+sys.path.append(os.path.dirname(__file__))
+from config import DATA_PATH
 from langchain_groq import ChatGroq
 from langchain_classic.agents import AgentExecutor, create_tool_calling_agent
 from langchain.tools import tool
@@ -14,8 +17,7 @@ from langchain_community.embeddings import SentenceTransformerEmbeddings
 
 load_dotenv()
 
-# ─── LOAD DATA ────────────────────────────────────────────────────────────────
-DATA_PATH = r"D:\CricMetric-AI\data\processed"
+
 
 master_df = pd.read_csv(f"{DATA_PATH}\\master_player_features.csv")
 similarity_df = pd.read_csv(f"{DATA_PATH}\\player_similarity.csv")

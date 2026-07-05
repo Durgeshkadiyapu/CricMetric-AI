@@ -8,7 +8,9 @@ import shap
 import sys
 sys.path.append(r"D:\CricMetric-AI\app")
 from agent import create_cricmetric_agent
-
+import os
+sys.path.append(os.path.dirname(__file__))
+from config import DATA_PATH
 # ─── PAGE CONFIG ──────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="CricMetric AI",
@@ -326,16 +328,16 @@ COLORS = dict(teal="#00D4AA", orange="#FF6B35", blue="#4A9EFF", red="#FF4757")
 # ─── LOAD DATA ────────────────────────────────────────────────────────────────
 @st.cache_data
 def load_data():
-    master = pd.read_csv(r"D:\CricMetric-AI\data\processed\master_player_features.csv")
-    rising = pd.read_csv(r"D:\CricMetric-AI\data\processed\rising_star_matches.csv")
-    ens    = pd.read_csv(r"D:\CricMetric-AI\data\processed\ens_scores.csv")
+    master = pd.read_csv(f"{DATA_PATH}/master_player_features.csv")
+    rising = pd.read_csv(f"{DATA_PATH}/rising_star_matches.csv")
+    ens    = pd.read_csv(f"{DATA_PATH}/ens_scores.csv")
     return master, rising, ens
 
 @st.cache_resource
 def load_models():
-    with open(r"D:\CricMetric-AI\data\processed\xgb_ranking_model.pkl", "rb") as f:
+    with open(f"{DATA_PATH}/xgb_ranking_model.pkl", "rb") as f:
         model = pickle.load(f)
-    with open(r"D:\CricMetric-AI\data\processed\shap_explainer.pkl", "rb") as f:
+    with open(f"{DATA_PATH}/shap_explainer.pkl", "rb") as f:
         explainer = pickle.load(f)
     return model, explainer
 
