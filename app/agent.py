@@ -13,7 +13,7 @@ from langchain_classic.agents import AgentExecutor, create_tool_calling_agent
 from langchain.tools import tool
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_community.vectorstores import Chroma
-from langchain_community.embeddings import SentenceTransformerEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 from huggingface_hub import hf_hub_download
 load_dotenv()
 
@@ -293,12 +293,9 @@ def era_comparator(year: int) -> str:
 # ─── RAG SETUP ────────────────────────────────────────────────────────────────
 def build_rag_collections():
 
-    embeddings = SentenceTransformerEmbeddings(
-
-        model_name="all-MiniLM-L6-v2"
-
-    )
-
+    embeddings = HuggingFaceEmbeddings(
+    model_name="sentence-transformers/all-MiniLM-L6-v2"
+)
     player_docs = []
 
     for _, row in master_df.iterrows():
