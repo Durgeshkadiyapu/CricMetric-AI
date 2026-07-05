@@ -41,6 +41,17 @@ model_path = hf_hub_download(
     repo_type="dataset"
 
 )
+timeline_path = hf_hub_download(
+
+    repo_id="durgeshkadiyapu123/cricmetric-assets",
+
+    filename="player_timeline.csv",
+
+    repo_type="dataset"
+
+)
+
+timeline_df = pd.read_csv(timeline_path)
 
 with open(model_path, "rb") as f:
     xgb_model = pickle.load(f)
@@ -289,7 +300,141 @@ def era_comparator(year: int) -> str:
         f"  Context: League average RPO is 4.88 (factor = 1.0)"
     )
 
+@tool
+def player_timeline(player_name:str):
 
+    df = timeline_df[
+
+        timeline_df['batter']
+
+        .str.lower()
+
+        ==
+
+        player_name.lower()
+
+    ]
+
+    if len(df)==0:
+
+        return "Player not found"
+
+    df=df.sort_values(
+
+        'match_date'
+
+    )
+
+    first=df.iloc[0]
+
+    last=df.iloc[-1]
+
+    matches=df['match_id'].nunique()
+
+    first_date=pd.to_datetime(
+
+        first['match_date']
+
+    )
+
+    last_date=pd.to_datetime(
+
+        last['match_date']
+
+    )
+
+    years=round(
+
+        (
+
+        last_date-first_date
+
+        ).days
+
+        /365.25
+
+        ,
+
+        1
+
+    )
+
+    if first['team1']==first['batting_team']:
+
+        first_opp=first['team2']
+
+    else:
+
+        first_opp=first['team1']
+
+    if last['team1']==last['batting_team']:
+
+        last_opp=last['team2']
+
+    else:
+
+        last_opp=last['team1']
+
+    return f"""
+
+Player:
+
+{player_name}
+
+ODIs Played:
+
+{matches}
+
+Career Span:
+
+{years} years
+
+Years Active:
+
+{first_date.year}
+
+-
+
+{last_date.year}
+
+First ODI:
+
+Date:
+
+{first['match_date']}
+
+Opponent:
+
+{first_opp}
+
+Venue:
+
+{first['venue']}
+
+City:
+
+{first['city']}
+
+
+Last ODI:
+
+Date:
+
+{last['match_date']}
+
+Opponent:
+
+{last_opp}
+
+Venue:
+
+{last['venue']}
+
+City:
+
+{last['city']}
+
+"""
 # ─── RAG SETUP ────────────────────────────────────────────────────────────────
 def build_rag_collections():
 
@@ -368,6 +513,7 @@ def create_cricmetric_agent():
         head_to_head_tool,
         similarity_tool,
         era_comparator,
+        player_timeline,
         rag_tool
     ]
 
@@ -438,7 +584,7 @@ if __name__ == "__main__":
 
     # test
     response = agent.invoke({
-        "input": "Who is the best ODI batter and why?",
+        "input": "Which is last match of odi played by virat kohli?",
         "chat_history": []
     })
     print(response['output'])
