@@ -302,8 +302,25 @@ def era_comparator(year: int) -> str:
 
 @tool
 def player_timeline(player_name:str):
+     """
+Fetch a player's ODI career timeline.
 
-    df = timeline_df[
+Best used for queries regarding:
+• ODI debut
+• First ODI match
+• Last ODI match
+• Latest ODI appearance
+• Career duration
+• Years active
+• Total ODI appearances
+
+Returns structured information including:
+- Total ODIs played
+- Career span
+- First ODI details
+- Last ODI details
+"""
+     df = timeline_df[
 
         timeline_df['batter']
 
@@ -315,35 +332,35 @@ def player_timeline(player_name:str):
 
     ]
 
-    if len(df)==0:
+     if len(df)==0:
 
         return "Player not found"
 
-    df=df.sort_values(
+     df=df.sort_values(
 
         'match_date'
 
     )
 
-    first=df.iloc[0]
+     first=df.iloc[0]
 
-    last=df.iloc[-1]
+     last=df.iloc[-1]
 
-    matches=df['match_id'].nunique()
+     matches=df['match_id'].nunique()
 
-    first_date=pd.to_datetime(
+     first_date=pd.to_datetime(
 
         first['match_date']
 
     )
 
-    last_date=pd.to_datetime(
+     last_date=pd.to_datetime(
 
         last['match_date']
 
     )
 
-    years=round(
+     years=round(
 
         (
 
@@ -359,23 +376,23 @@ def player_timeline(player_name:str):
 
     )
 
-    if first['team1']==first['batting_team']:
+     if first['team1']==first['batting_team']:
 
         first_opp=first['team2']
 
-    else:
+     else:
 
         first_opp=first['team1']
 
-    if last['team1']==last['batting_team']:
+     if last['team1']==last['batting_team']:
 
         last_opp=last['team2']
 
-    else:
+     else:
 
         last_opp=last['team1']
 
-    return f"""
+     return f"""
 
 Player:
 
