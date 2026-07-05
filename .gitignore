@@ -7,6 +7,7 @@ master_odi.parquet
 plot_*.png
 shap_summary.png
 win_prob_scaler.pkl
+data/processed/player_timeline.csv
 data/processed/xgb_ranking_model.pkl
 data/processed/shap_explainer.pkl
 # environment
