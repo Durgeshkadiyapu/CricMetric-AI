@@ -335,13 +335,18 @@ def load_data():
 
 @st.cache_resource
 def load_models():
-    with open(os.path.join(DATA_PATH, "xgb_ranking_model.pkl"), "rb") as f:
+
+    with open(
+        os.path.join(DATA_PATH, "xgb_ranking_model.pkl"),"rb") as f:
         model = pickle.load(f)
-    with open(os.path.join(DATA_PATH, "shap_explainer.pkl"), "rb") as f:
-        explainer = pickle.load(f)
+
+    explainer = shap.TreeExplainer(model)
+
     return model, explainer
 
+
 master_df, rising_df, ens_df = load_data()
+
 model, explainer = load_models()
 
 
