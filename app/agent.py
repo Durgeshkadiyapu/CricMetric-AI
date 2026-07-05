@@ -42,21 +42,12 @@ model_path = hf_hub_download(
 
 )
 
-explainer_path = hf_hub_download(
-
-    repo_id="durgeshkadiyapu123/cricmetric-assets",
-
-    filename="shap_explainer.pkl",
-
-    repo_type="dataset"
-
-)
-
 with open(model_path, "rb") as f:
     xgb_model = pickle.load(f)
 
-with open(explainer_path, "rb") as f:
-    shap_explainer = pickle.load(f)
+import shap
+
+shap_explainer = shap.TreeExplainer(xgb_model)
 
 print("Data and models loaded successfully")
 
@@ -368,7 +359,6 @@ def create_rag_tool(vectorstore):
 
 # ─── AGENT SETUP ──────────────────────────────────────────────────────────────
 def create_cricmetric_agent():
-
     # build (or load) RAG
     vectorstore, embeddings = build_rag_collections()
     rag_tool = create_rag_tool(vectorstore)
