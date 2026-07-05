@@ -320,17 +320,23 @@ Returns structured information including:
 - First ODI details
 - Last ODI details
 """
+     search_term = player_name.split()[-1]
+
      df = timeline_df[
 
-        timeline_df['batter']
+    timeline_df['batter']
 
-        .str.lower()
+    .str.contains(
 
-        ==
+        search_term,
 
-        player_name.lower()
+        case=False,
 
-    ]
+        na=False
+
+    )
+
+]
 
      if len(df)==0:
 
@@ -342,9 +348,17 @@ Returns structured information including:
 
     )
 
-     first=df.iloc[0]
+     df = df.sort_values('match_date')
 
-     last=df.iloc[-1]
+     df = df.drop_duplicates(
+    subset=['match_id']
+)
+
+
+
+     first = df.iloc[0]
+
+     last = df.iloc[-1]
 
      matches=df['match_id'].nunique()
 
@@ -376,21 +390,7 @@ Returns structured information including:
 
     )
 
-     if first['team1']==first['batting_team']:
-
-        first_opp=first['team2']
-
-     else:
-
-        first_opp=first['team1']
-
-     if last['team1']==last['batting_team']:
-
-        last_opp=last['team2']
-
-     else:
-
-        last_opp=last['team1']
+     
 
      return f"""
 
@@ -420,18 +420,11 @@ Date:
 
 {first['match_date']}
 
-Opponent:
 
-{first_opp}
 
 Venue:
 
 {first['venue']}
-
-City:
-
-{first['city']}
-
 
 Last ODI:
 
@@ -439,17 +432,10 @@ Date:
 
 {last['match_date']}
 
-Opponent:
-
-{last_opp}
-
 Venue:
-
 {last['venue']}
 
-City:
 
-{last['city']}
 
 """
 # ─── RAG SETUP ────────────────────────────────────────────────────────────────
