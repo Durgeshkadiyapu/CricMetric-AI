@@ -328,16 +328,16 @@ COLORS = dict(teal="#00D4AA", orange="#FF6B35", blue="#4A9EFF", red="#FF4757")
 # ─── LOAD DATA ────────────────────────────────────────────────────────────────
 @st.cache_data
 def load_data():
-    master = pd.read_csv(f"{DATA_PATH}/master_player_features.csv")
-    rising = pd.read_csv(f"{DATA_PATH}/rising_star_matches.csv")
-    ens    = pd.read_csv(f"{DATA_PATH}/ens_scores.csv")
+    master = pd.read_csv(os.path.join(DATA_PATH, "master_player_features.csv"))
+    rising = pd.read_csv(os.path.join(DATA_PATH, "rising_star_matches.csv"))
+    ens    = pd.read_csv(os.path.join(DATA_PATH, "ens_scores.csv"))
     return master, rising, ens
 
 @st.cache_resource
 def load_models():
-    with open(f"{DATA_PATH}/xgb_ranking_model.pkl", "rb") as f:
+    with open(os.path.join(DATA_PATH, "xgb_ranking_model.pkl"), "rb") as f:
         model = pickle.load(f)
-    with open(f"{DATA_PATH}/shap_explainer.pkl", "rb") as f:
+    with open(os.path.join(DATA_PATH, "shap_explainer.pkl"), "rb") as f:
         explainer = pickle.load(f)
     return model, explainer
 
@@ -802,9 +802,7 @@ elif page == "⭐  Player Similarity":
     # load similarity data
     @st.cache_data
     def load_similarity():
-        return pd.read_csv(
-            r"D:\CricMetric-AI\data\processed\player_similarity.csv"
-        )
+        return pd.read_csv(os.path.join(DATA_PATH, "player_similarity.csv"))
     sim_df = load_similarity()
 
     st.markdown("""

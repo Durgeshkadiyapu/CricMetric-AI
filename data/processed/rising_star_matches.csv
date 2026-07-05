@@ -1,0 +1,823 @@
+rising_star,legend_match,similarity,match_rank
+A Athanaze,AN Cook,0.9556,1
+A Athanaze,DP Conway,0.9438,2
+A Athanaze,V Sehwag,0.8458,3
+A Dutt,KA Pollard,0.9784,1
+A Dutt,Mahmudullah,0.9696,2
+A Dutt,MG Bracewell,0.96,3
+A Johnson,AN Cook,0.8175,1
+A Johnson,JM Bairstow,0.7421,2
+A Johnson,DP Conway,0.7396,3
+A Saud,AN Cook,0.9416,1
+A Saud,DP Conway,0.9124,2
+A Saud,V Sehwag,0.8254,3
+A Sharafu,SR Watson,0.9402,1
+A Sharafu,BJ Haddin,0.9373,2
+A Sharafu,KS Williamson,0.8978,3
+A Sharma,Jatinder Singh,0.9594,1
+A Sharma,JJ Roy,0.9541,2
+A Sharma,GC Smith,0.946,3
+AA Jangoo,JM Bairstow,0.9401,1
+AA Jangoo,Misbah-ul-Haq,0.9132,2
+AA Jangoo,Milind Kumar,0.7952,3
+AGS Gous,AN Cook,0.8218,1
+AGS Gous,DP Conway,0.7585,2
+AGS Gous,V Sehwag,0.7532,3
+AJ Hosein,HH Streak,0.9649,1
+AJ Hosein,SR Watson,0.9294,2
+AJ Hosein,HG Munsey,0.9091,3
+AJ Turner,HG Munsey,0.9479,1
+AJ Turner,HH Streak,0.932,2
+AJ Turner,Milind Kumar,0.9237,3
+AK Sah,Nazmul Hossain Shanto,0.9516,1
+AK Sah,G Gambhir,0.9447,2
+AK Sah,DJ Malan,0.9134,3
+AM Hardie,HH Streak,0.9542,1
+AM Hardie,SR Watson,0.9243,2
+AM Hardie,HG Munsey,0.9194,3
+AR Odedara,DP Conway,0.9281,1
+AR Odedara,AN Cook,0.9166,2
+AR Odedara,KJ Coetzer,0.8568,3
+AT Nidamanuru,MG Bracewell,0.9815,1
+AT Nidamanuru,TM Dilshan,0.9805,2
+AT Nidamanuru,Mahmudullah,0.9741,3
+Aamir Kaleem,MN Samuels,0.79,1
+Aamir Kaleem,DA Miller,0.7794,2
+Aamir Kaleem,PD Collingwood,0.7538,3
+Aaron Jones,N Pooran,0.9627,1
+Aaron Jones,Shakib Al Hasan,0.9508,2
+Aaron Jones,Agha Salman,0.9479,3
+Aasif Sheikh,Imam-ul-Haq,0.982,1
+Aasif Sheikh,AJ Finch,0.9808,2
+Aasif Sheikh,HM Amla,0.9808,3
+Aayan Afzal Khan,Mahmudullah,0.9753,1
+Aayan Afzal Khan,KA Pollard,0.9692,2
+Aayan Afzal Khan,MG Bracewell,0.9668,3
+Abdullah Shafique,SP Fleming,0.9585,1
+Abdullah Shafique,ST Jayasuriya,0.9549,2
+Abdullah Shafique,ME Trescothick,0.9417,3
+Abid Ali,AN Cook,0.7862,1
+Abid Ali,JM Bairstow,0.7574,2
+Abid Ali,DP Conway,0.7499,3
+Afif Hossain,MG Bracewell,0.9727,1
+Afif Hossain,CL Cairns,0.9651,2
+Afif Hossain,Mahmudullah,0.9386,3
+Agha Salman,A Flintoff,0.9801,1
+Agha Salman,N Pooran,0.9759,2
+Agha Salman,MJ Clarke,0.9741,3
+Akshay Homraj,JM Bairstow,0.9955,1
+Akshay Homraj,Misbah-ul-Haq,0.9768,2
+Akshay Homraj,TM Head,0.8296,3
+Ali Nadeem,AN Cook,0.7888,1
+Ali Nadeem,JM Bairstow,0.7647,2
+Ali Nadeem,DP Conway,0.7367,3
+Ali Naseer,Misbah-ul-Haq,0.9683,1
+Ali Naseer,JM Bairstow,0.9374,2
+Ali Naseer,SPD Smith,0.824,3
+Aqib Ilyas,AN Cook,0.9566,1
+Aqib Ilyas,DP Conway,0.9165,2
+Aqib Ilyas,Fakhar Zaman,0.8547,3
+Aryan Lakra,AN Cook,0.8233,1
+Aryan Lakra,JM Bairstow,0.7713,2
+Aryan Lakra,V Sehwag,0.7478,3
+Asif Khan,GJ Bailey,0.941,1
+Asif Khan,KC Sangakkara,0.9355,2
+Asif Khan,Shoaib Malik,0.9327,3
+Ayan Khan,SB Styris,0.972,1
+Ayan Khan,KIC Asalanka,0.9684,2
+Ayan Khan,GJ Bailey,0.9673,3
+B Bhandari,CL Cairns,0.9139,1
+B Bhandari,SS Iyer,0.9042,2
+B Bhandari,MG Bracewell,0.8981,3
+B Evans,DA Miller,0.9208,1
+B Evans,CR Ervine,0.9132,2
+B Evans,SPD Smith,0.8791,3
+B Sharki,RG Sharma,0.965,1
+B Sharki,Shoaib Malik,0.963,2
+B Sharki,A Flintoff,0.9612,3
+BA Carse,KA Pollard,0.9711,1
+BA Carse,Mahmudullah,0.9648,2
+BA Carse,MG Bracewell,0.9634,3
+BA King,DJ Malan,0.9019,1
+BA King,EJG Morgan,0.8854,2
+BA King,Mohammad Hafeez,0.8832,3
+BFW de Leede,MN Samuels,0.9725,1
+BFW de Leede,BA Stokes,0.9508,2
+BFW de Leede,EJG Morgan,0.9012,3
+BJ Bennett,Misbah-ul-Haq,0.8599,1
+BJ Bennett,JM Bairstow,0.8323,2
+BJ Bennett,TM Head,0.7628,3
+BJ McMullen,Babar Azam,0.9201,1
+BJ McMullen,RR Sarwan,0.9114,2
+BJ McMullen,SD Hope,0.9012,3
+BM Scholtz,KA Pollard,0.9802,1
+BM Scholtz,Mahmudullah,0.9656,2
+BM Scholtz,MG Bracewell,0.9568,3
+BOP Fernando,HG Munsey,0.8144,1
+BOP Fernando,R Ravindra,0.8061,2
+BOP Fernando,BA Stokes,0.8015,3
+BR McDermott,AN Cook,0.7715,1
+BR McDermott,JM Bairstow,0.733,2
+BR McDermott,RN ten Doeschate,0.729,3
+Basil Hameed,MG Bracewell,0.9623,1
+Basil Hameed,Mahmudullah,0.9505,2
+Basil Hameed,TM Dilshan,0.9496,3
+C Bosch,Misbah-ul-Haq,0.9776,1
+C Bosch,JM Bairstow,0.9373,2
+C Bosch,SPD Smith,0.828,3
+C Campher,Agha Salman,0.9673,1
+C Campher,Mushfiqur Rahim,0.9608,2
+C Campher,SPD Smith,0.9551,3
+C Connolly,HG Munsey,0.9822,1
+C Connolly,Milind Kumar,0.9371,2
+C Connolly,Haris Sohail,0.9327,3
+C Green,BA Stokes,0.9854,1
+C Green,MN Samuels,0.9605,2
+C Green,EJG Morgan,0.8979,3
+C Karunaratne,HH Streak,0.9726,1
+C Karunaratne,SR Watson,0.9276,2
+C Karunaratne,HG Munsey,0.9036,3
+C Madande,CL Cairns,0.9835,1
+C Madande,MG Bracewell,0.9684,2
+C Madande,Mahmudullah,0.9462,3
+C Tear,AN Cook,0.8082,1
+C Tear,DP Conway,0.7531,2
+C Tear,JM Bairstow,0.7415,3
+CAH Stevenson,DA Miller,0.9269,1
+CAH Stevenson,CR Ervine,0.9133,2
+CAH Stevenson,SPD Smith,0.8808,3
+CAK Rajitha,BA Stokes,0.8047,1
+CAK Rajitha,SR Watson,0.7874,2
+CAK Rajitha,HH Streak,0.7774,3
+CG Williams,KS Williamson,0.9522,1
+CG Williams,JA Rudolph,0.9396,2
+CG Williams,TWM Latham,0.9299,3
+CM McBride,CR Ervine,0.8404,1
+CM McBride,BKG Mendis,0.812,2
+CM McBride,DA Miller,0.8041,3
+CN Ackermann,HG Munsey,0.9343,1
+CN Ackermann,Milind Kumar,0.923,2
+CN Ackermann,HH Streak,0.9057,3
+CN Greaves,CL Cairns,0.9768,1
+CN Greaves,MG Bracewell,0.9657,2
+CN Greaves,Mahmudullah,0.9545,3
+CP Rizwan,MJ Clarke,0.9222,1
+CP Rizwan,SK Raina,0.9179,2
+CP Rizwan,SPD Smith,0.9095,3
+D Foxcroft,MN Samuels,0.7891,1
+D Foxcroft,DA Miller,0.787,2
+D Foxcroft,CR Ervine,0.7768,3
+D Heyliger,HH Streak,0.9579,1
+D Heyliger,SR Watson,0.925,2
+D Heyliger,HG Munsey,0.8998,3
+D Khanal,KJ Coetzer,0.8171,1
+D Khanal,R Ravindra,0.8061,2
+D Khanal,Mohammad Hafeez,0.775,3
+D Myers,SK Raina,0.7418,1
+D Myers,CR Ervine,0.7124,2
+D Myers,TWM Latham,0.6959,3
+D Parashar,JM Bairstow,0.9503,1
+D Parashar,Misbah-ul-Haq,0.9458,2
+D Parashar,LMP Simmons,0.8186,3
+DDP D'Silva,AN Cook,0.7796,1
+DDP D'Silva,JM Bairstow,0.7488,2
+DDP D'Silva,DP Conway,0.7144,3
+DE Budge,MN Samuels,0.9704,1
+DE Budge,BA Stokes,0.9256,2
+DE Budge,KA Pollard,0.8825,3
+DJ Malan,G Gambhir,0.9566,1
+DJ Malan,Nazmul Hossain Shanto,0.9329,2
+DJ Malan,DA Warner,0.9068,3
+DJ Mitchell,Haris Sohail,0.9534,1
+DJ Mitchell,HG Munsey,0.9233,2
+DJ Mitchell,TM Head,0.921,3
+DL Chahar,BA Stokes,0.9561,1
+DL Chahar,MN Samuels,0.942,2
+DL Chahar,KA Pollard,0.8898,3
+DN Wellalage,KA Pollard,0.9782,1
+DN Wellalage,Mahmudullah,0.9656,2
+DN Wellalage,MG Bracewell,0.964,3
+DO Leicher,HH Streak,0.9689,1
+DO Leicher,SR Watson,0.9375,2
+DO Leicher,HG Munsey,0.9237,3
+DP Conway,AN Cook,0.9573,1
+DP Conway,Imam-ul-Haq,0.8977,2
+DP Conway,Fakhar Zaman,0.8638,3
+DS Bajwa,JM Bairstow,0.9534,1
+DS Bajwa,Misbah-ul-Haq,0.9033,2
+DS Bajwa,LMP Simmons,0.8588,3
+EH Hutchinson,HH Streak,0.9585,1
+EH Hutchinson,SR Watson,0.9339,2
+EH Hutchinson,HG Munsey,0.9066,3
+FDW McCreath,JM Bairstow,0.8737,1
+FDW McCreath,Misbah-ul-Haq,0.8487,2
+FDW McCreath,TM Head,0.81,3
+FH Allen,AN Cook,0.795,1
+FH Allen,JM Bairstow,0.7662,2
+FH Allen,DP Conway,0.7491,3
+Fayyaz Butt,MN Samuels,0.7936,1
+Fayyaz Butt,DA Miller,0.7886,2
+Fayyaz Butt,CR Ervine,0.7589,3
+G Motie,KA Pollard,0.9824,1
+G Motie,MG Bracewell,0.9756,2
+G Motie,Mahmudullah,0.9687,3
+G Singh,HG Munsey,0.9778,1
+G Singh,Haris Sohail,0.9648,2
+G Singh,Milind Kumar,0.9557,3
+G Toka,BA Stokes,0.9229,1
+G Toka,EJG Morgan,0.8878,2
+G Toka,Mohammad Hafeez,0.8628,3
+GD Phillips,RG Sharma,0.9738,1
+GD Phillips,Shakib Al Hasan,0.9717,2
+GD Phillips,A Flintoff,0.9677,3
+GJ Delany,CL Cairns,0.9467,1
+GJ Delany,MG Bracewell,0.9207,2
+GJ Delany,SS Iyer,0.9143,3
+Gulsan Jha,KA Pollard,0.9781,1
+Gulsan Jha,Mahmudullah,0.9764,2
+Gulsan Jha,MG Bracewell,0.9727,3
+H Thaker,GJ Bailey,0.9744,1
+H Thaker,A Flintoff,0.9649,2
+H Thaker,TM Dilshan,0.9627,3
+HC Brook,HE van der Dussen,0.9405,1
+HC Brook,Shakib Al Hasan,0.9319,2
+HC Brook,KIC Asalanka,0.9296,3
+HE van der Dussen,N Pooran,0.9722,1
+HE van der Dussen,SB Styris,0.9635,2
+HE van der Dussen,Shakib Al Hasan,0.9604,3
+HN Ya France,KA Pollard,0.9729,1
+HN Ya France,MG Bracewell,0.9659,2
+HN Ya France,Mahmudullah,0.9583,3
+HR Walsh,CL Cairns,0.9763,1
+HR Walsh,MG Bracewell,0.9708,2
+HR Walsh,Mahmudullah,0.9422,3
+HT Tector,MJ Clarke,0.9846,1
+HT Tector,Yuvraj Singh,0.9795,2
+HT Tector,Shakib Al Hasan,0.9786,3
+Haider Ali,Misbah-ul-Haq,0.7699,1
+Haider Ali,JM Bairstow,0.6848,2
+Haider Ali,R Ravindra,0.6404,3
+Hammad Mirza,HG Munsey,0.968,1
+Hammad Mirza,Haris Sohail,0.9659,2
+Hammad Mirza,DJ Mitchell,0.9331,3
+Haris Rauf,KA Pollard,0.9727,1
+Haris Rauf,Mahmudullah,0.9573,2
+Haris Rauf,MG Bracewell,0.9502,3
+Harmeet Singh,HH Streak,0.9619,1
+Harmeet Singh,SR Watson,0.9275,2
+Harmeet Singh,HG Munsey,0.911,3
+Hussain Talat,Misbah-ul-Haq,0.7515,1
+Hussain Talat,Mushfiqur Rahim,0.6287,2
+Hussain Talat,JM Bairstow,0.6135,3
+I Kaia,JM Bairstow,0.8228,1
+I Kaia,AN Cook,0.8054,2
+I Kaia,Milind Kumar,0.7475,3
+I Udana,HH Streak,0.957,1
+I Udana,SR Watson,0.9297,2
+I Udana,SPD Smith,0.8927,3
+IG Holland,CR Ervine,0.9797,1
+IG Holland,DA Miller,0.9765,2
+IG Holland,SK Raina,0.8903,3
+Ishan Kishan,AN Cook,0.9372,1
+Ishan Kishan,DP Conway,0.9157,2
+Ishan Kishan,Milind Kumar,0.8816,3
+J Gumbie,AN Cook,0.7739,1
+J Gumbie,JM Bairstow,0.7394,2
+J Gumbie,DP Conway,0.7388,3
+J Jarvis,KA Pollard,0.9757,1
+J Jarvis,Mahmudullah,0.9669,2
+J Jarvis,MG Bracewell,0.9557,3
+J Liyanage,Milind Kumar,0.9842,1
+J Liyanage,HH Streak,0.9703,2
+J Liyanage,HG Munsey,0.9701,3
+J Overton,HH Streak,0.9538,1
+J Overton,SR Watson,0.9286,2
+J Overton,HG Munsey,0.9175,3
+J Ramanandi,Misbah-ul-Haq,0.9648,1
+J Ramanandi,JM Bairstow,0.9135,2
+J Ramanandi,SPD Smith,0.8175,3
+JA McCollum,AN Cook,0.7817,1
+JA McCollum,JM Bairstow,0.7536,2
+JA McCollum,DP Conway,0.7478,3
+JC Archer,Misbah-ul-Haq,0.9687,1
+JC Archer,JM Bairstow,0.9254,2
+JC Archer,SPD Smith,0.822,3
+JD Campbell,R Ravindra,0.6326,1
+JD Campbell,DP Conway,0.6014,2
+JD Campbell,AN Cook,0.586,3
+JF Smith,JM Bairstow,0.8592,1
+JF Smith,Misbah-ul-Haq,0.8214,2
+JF Smith,DJ Mitchell,0.7653,3
+JG Bethell,HH Streak,0.9796,1
+JG Bethell,HG Munsey,0.9613,2
+JG Bethell,Haris Sohail,0.9575,3
+JJ Smit,KA Pollard,0.9773,1
+JJ Smit,Mahmudullah,0.9762,2
+JJ Smit,MG Bracewell,0.9718,3
+JL Smith,Haris Sohail,0.9294,1
+JL Smith,TM Head,0.9217,2
+JL Smith,HG Munsey,0.8861,3
+JN Frylinck,KA Pollard,0.9783,1
+JN Frylinck,MG Bracewell,0.971,2
+JN Frylinck,Mahmudullah,0.9685,3
+JN Loftie-Eaton,CL Cairns,0.9746,1
+JN Loftie-Eaton,SB Styris,0.9577,2
+JN Loftie-Eaton,TM Dilshan,0.9574,3
+JN Malan,AN Cook,0.9764,1
+JN Malan,DP Conway,0.9553,2
+JN Malan,Imam-ul-Haq,0.8814,3
+JP Greaves,EJG Morgan,0.9049,1
+JP Greaves,MN Samuels,0.8725,2
+JP Greaves,Sikandar Raza,0.8316,3
+JP Inglis,SS Iyer,0.9571,1
+JP Inglis,KIC Asalanka,0.9473,2
+JP Inglis,Shakib Al Hasan,0.9454,3
+JP Kotze,AN Cook,0.7882,1
+JP Kotze,JM Bairstow,0.7599,2
+JP Kotze,DP Conway,0.7421,3
+JR Philippe,R Ravindra,0.608,1
+JR Philippe,DP Conway,0.5868,2
+JR Philippe,AN Cook,0.5867,3
+JS Malhotra,EJG Morgan,0.9257,1
+JS Malhotra,MN Samuels,0.9114,2
+JS Malhotra,BA Stokes,0.8937,3
+JT Smuts,JM Bairstow,0.8424,1
+JT Smuts,Misbah-ul-Haq,0.7732,2
+JT Smuts,AN Cook,0.745,3
+Jaker Ali,Misbah-ul-Haq,0.9848,1
+Jaker Ali,JM Bairstow,0.9566,2
+Jaker Ali,HH Streak,0.8283,3
+Jasdeep Singh,BA Stokes,0.9511,1
+Jasdeep Singh,MN Samuels,0.9339,2
+Jasdeep Singh,KA Pollard,0.8859,3
+Jatinder Singh,JJ Roy,0.9642,1
+Jatinder Singh,CH Gayle,0.9433,2
+Jatinder Singh,GC Smith,0.9381,3
+K Bhurtel,ST Jayasuriya,0.9606,1
+K Bhurtel,GC Smith,0.9591,2
+K Bhurtel,V Sehwag,0.9585,3
+K Birkenstock,MG Bracewell,0.9545,1
+K Birkenstock,BJ Haddin,0.9434,2
+K Birkenstock,CL Cairns,0.9419,3
+K Gore,HH Streak,0.9583,1
+K Gore,SR Watson,0.9333,2
+K Gore,HG Munsey,0.8909,3
+K Klein,HH Streak,0.9615,1
+K Klein,SR Watson,0.9292,2
+K Klein,HG Munsey,0.8956,3
+K Mishara,AN Cook,0.7893,1
+K Mishara,JM Bairstow,0.7604,2
+K Mishara,DP Conway,0.7384,3
+K Verreynne,TM Head,0.9571,1
+K Verreynne,Haris Sohail,0.9342,2
+K Verreynne,HG Munsey,0.9272,3
+KH Prajapati,ST Jayasuriya,0.9867,1
+KH Prajapati,ME Trescothick,0.9829,2
+KH Prajapati,SP Fleming,0.9768,3
+KIC Asalanka,Shakib Al Hasan,0.9853,1
+KIC Asalanka,A Symonds,0.9833,2
+KIC Asalanka,Yuvraj Singh,0.9817,3
+KNM Fernando,AN Cook,0.7954,1
+KNM Fernando,DP Conway,0.7557,2
+KNM Fernando,JM Bairstow,0.7467,3
+KP Meiyappan,HH Streak,0.9513,1
+KP Meiyappan,SR Watson,0.9221,2
+KP Meiyappan,HG Munsey,0.895,3
+KR Mayers,TM Head,0.9454,1
+KR Mayers,Haris Sohail,0.9223,2
+KR Mayers,HG Munsey,0.9216,3
+KU Carty,Babar Azam,0.9616,1
+KU Carty,SD Hope,0.9612,2
+KU Carty,RR Sarwan,0.9594,3
+Kaleem Sana,KA Pollard,0.9821,1
+Kaleem Sana,MG Bracewell,0.9764,2
+Kaleem Sana,Mahmudullah,0.9647,3
+Kaleemullah,KA Pollard,0.976,1
+Kaleemullah,Mahmudullah,0.9599,2
+Kaleemullah,MG Bracewell,0.9528,3
+Kamran Ghulam,JM Bairstow,0.8758,1
+Kamran Ghulam,Misbah-ul-Haq,0.8105,2
+Kamran Ghulam,TM Head,0.7625,3
+Kashif Daud,Misbah-ul-Haq,0.9738,1
+Kashif Daud,JM Bairstow,0.9287,2
+Kashif Daud,SPD Smith,0.8284,3
+Khawar Ali,SR Mukkamalla,0.9226,1
+Khawar Ali,Sikandar Raza,0.9173,2
+Khawar Ali,SS Iyer,0.8897,3
+Khushdil Shah,HG Munsey,0.8287,1
+Khushdil Shah,BA Stokes,0.8193,2
+Khushdil Shah,HH Streak,0.783,3
+Kushal Malla,DA Miller,0.9594,1
+Kushal Malla,CR Ervine,0.9393,2
+Kushal Malla,SK Raina,0.8983,3
+L Louwrens,AN Cook,0.9429,1
+L Louwrens,DP Conway,0.9074,2
+L Louwrens,Fakhar Zaman,0.8297,3
+L Tucker,MG Bracewell,0.9822,1
+L Tucker,CL Cairns,0.9747,2
+L Tucker,Mahmudullah,0.9707,3
+LN Rajbanshi,MN Samuels,0.7799,1
+LN Rajbanshi,DA Miller,0.7651,2
+LN Rajbanshi,PD Collingwood,0.7424,3
+LS Livingstone,BJ Haddin,0.9587,1
+LS Livingstone,MG Bracewell,0.9578,2
+LS Livingstone,KIC Asalanka,0.9535,3
+LV van Beek,HH Streak,0.973,1
+LV van Beek,SR Watson,0.937,2
+LV van Beek,HG Munsey,0.9205,3
+M Bhanuka,R Ravindra,0.9049,1
+M Bhanuka,KJ Coetzer,0.7847,2
+M Bhanuka,TM Head,0.7748,3
+M Jansen,KA Pollard,0.9739,1
+M Jansen,MG Bracewell,0.9728,2
+M Jansen,Mahmudullah,0.9642,3
+M Labuschagne,MN Samuels,0.9496,1
+M Labuschagne,EJG Morgan,0.9468,2
+M Labuschagne,BA Stokes,0.8933,3
+M Levitt,AN Cook,0.8067,1
+M Levitt,JM Bairstow,0.8045,2
+M Levitt,TM Head,0.7422,3
+M Spoors,Mohammad Hafeez,0.7133,1
+M Spoors,DJ Malan,0.6938,2
+M Spoors,EJG Morgan,0.6824,3
+M Theekshana,KA Pollard,0.9802,1
+M Theekshana,Mahmudullah,0.9763,2
+M Theekshana,MG Bracewell,0.9649,3
+M van Lingen,V Sehwag,0.9796,1
+M van Lingen,JJ Roy,0.9708,2
+M van Lingen,HM Amla,0.9648,3
+MA Abbas,Misbah-ul-Haq,0.9949,1
+MA Abbas,JM Bairstow,0.9777,2
+MA Abbas,TM Head,0.8251,3
+MB Kruger,TM Head,0.9643,1
+MB Kruger,Haris Sohail,0.9317,2
+MB Kruger,Milind Kumar,0.9208,3
+MD Patel,HH Dippenaar,0.9682,1
+MD Patel,Jatinder Singh,0.946,2
+MD Patel,JJ Roy,0.921,3
+MG Bracewell,Mahmudullah,0.9698,1
+MG Bracewell,TM Dilshan,0.9667,2
+MG Bracewell,CL Cairns,0.9657,3
+MG Erasmus,DA Miller,0.964,1
+MG Erasmus,SK Raina,0.9089,2
+MG Erasmus,CR Ervine,0.9038,3
+MJ Hay,HH Streak,0.9611,1
+MJ Hay,SR Watson,0.9178,2
+MJ Hay,HG Munsey,0.9147,3
+MM English,R Ravindra,0.7643,1
+MM English,KJ Coetzer,0.7576,2
+MM English,KL Rahul,0.7563,3
+MNK Fernando,KJ Coetzer,0.9262,1
+MNK Fernando,R Ravindra,0.8556,2
+MNK Fernando,DP Conway,0.7767,3
+MP O'Dowd,DA Warner,0.86,1
+MP O'Dowd,KL Rahul,0.8596,2
+MP O'Dowd,DJ Malan,0.8551,3
+MR Adair,MG Bracewell,0.9743,1
+MR Adair,KA Pollard,0.9706,2
+MR Adair,Mahmudullah,0.9627,3
+MT Renshaw,JM Bairstow,0.9875,1
+MT Renshaw,Misbah-ul-Haq,0.9655,2
+MT Renshaw,Milind Kumar,0.8252,3
+MW Forde,Mahmudullah,0.9724,1
+MW Forde,KA Pollard,0.968,2
+MW Forde,MG Bracewell,0.9662,3
+MW Short,BJ McMullen,0.9054,1
+MW Short,TWM Latham,0.8902,2
+MW Short,SR Tendulkar,0.8862,3
+Mahedi Hasan,BA Stokes,0.8097,1
+Mahedi Hasan,SR Watson,0.7999,2
+Mahedi Hasan,HH Streak,0.794,3
+Milind Kumar,HG Munsey,0.9694,1
+Milind Kumar,HH Streak,0.9483,2
+Milind Kumar,TM Head,0.9483,3
+Mohammad Nadeem,MG Bracewell,0.9273,1
+Mohammad Nadeem,JA Rudolph,0.9234,2
+Mohammad Nadeem,SB Styris,0.9163,3
+Mohammad Nawaz,DA Miller,0.9456,1
+Mohammad Nawaz,CR Ervine,0.9382,2
+Mohammad Nawaz,SPD Smith,0.875,3
+Mohammed Siraj,KA Pollard,0.9694,1
+Mohammed Siraj,Mahmudullah,0.958,2
+Mohammed Siraj,MG Bracewell,0.9504,3
+Muhammad Shahdad,JM Bairstow,0.9164,1
+Muhammad Shahdad,Misbah-ul-Haq,0.8333,2
+Muhammad Shahdad,LMP Simmons,0.8112,3
+Mujibur Ali,JM Bairstow,0.9284,1
+Mujibur Ali,Misbah-ul-Haq,0.8773,2
+Mujibur Ali,TM Head,0.8061,3
+Musa Ahmed,SB Styris,0.9296,1
+Musa Ahmed,A Flintoff,0.9264,2
+Musa Ahmed,PD Collingwood,0.9243,3
+N Davin,AN Cook,0.9246,1
+N Davin,DP Conway,0.8988,2
+N Davin,HG Munsey,0.817,3
+N Dutta,Misbah-ul-Haq,0.9731,1
+N Dutta,JM Bairstow,0.9045,2
+N Dutta,SPD Smith,0.8014,3
+N Pokana,BA Stokes,0.9454,1
+N Pokana,MN Samuels,0.9348,2
+N Pokana,KA Pollard,0.8806,3
+N Pooran,SB Styris,0.9855,1
+N Pooran,Agha Salman,0.9759,2
+N Pooran,A Symonds,0.9737,3
+NE Bonner,JM Bairstow,0.9912,1
+NE Bonner,Misbah-ul-Haq,0.9719,2
+NE Bonner,Haris Sohail,0.8274,3
+NF Kelly,AN Cook,0.8044,1
+NF Kelly,JM Bairstow,0.7465,2
+NF Kelly,DP Conway,0.7326,3
+NG Smith,HH Streak,0.9592,1
+NG Smith,SR Watson,0.9366,2
+NG Smith,HG Munsey,0.904,3
+NK Patel,KA Pollard,0.9809,1
+NK Patel,MG Bracewell,0.9773,2
+NK Patel,Mahmudullah,0.9756,3
+NP Kenjige,KA Pollard,0.9632,1
+NP Kenjige,MG Bracewell,0.9538,2
+NP Kenjige,Mahmudullah,0.9533,3
+NR Kirton,TM Dilshan,0.9474,1
+NR Kirton,MG Bracewell,0.9471,2
+NR Kirton,CL Cairns,0.9465,3
+NRJ Croes,CL Cairns,0.947,1
+NRJ Croes,TM Dilshan,0.943,2
+NRJ Croes,KA Pollard,0.9322,3
+NS Dhaliwal,JM Bairstow,0.8053,1
+NS Dhaliwal,TM Head,0.77,2
+NS Dhaliwal,AN Cook,0.77,3
+NT Ellis,DA Miller,0.9284,1
+NT Ellis,CR Ervine,0.9152,2
+NT Ellis,SPD Smith,0.8806,3
+Naseem Khushi,MG Bracewell,0.9818,1
+Naseem Khushi,KA Pollard,0.9653,2
+Naseem Khushi,CL Cairns,0.9638,3
+Naseem Shah,KA Pollard,0.9809,1
+Naseem Shah,Mahmudullah,0.969,2
+Naseem Shah,MG Bracewell,0.9557,3
+Nasum Ahmed,DA Miller,0.9216,1
+Nasum Ahmed,CR Ervine,0.9032,2
+Nasum Ahmed,SPD Smith,0.8787,3
+OF Smith,Misbah-ul-Haq,0.974,1
+OF Smith,JM Bairstow,0.9355,2
+OF Smith,SPD Smith,0.819,3
+P Nissanka,HM Amla,0.9753,1
+P Nissanka,GC Smith,0.9661,2
+P Nissanka,IJL Trott,0.9649,3
+P Rathnayake,Misbah-ul-Haq,0.9821,1
+P Rathnayake,JM Bairstow,0.9335,2
+P Rathnayake,SPD Smith,0.8245,3
+PA van Meekeren,KA Pollard,0.9789,1
+PA van Meekeren,Mahmudullah,0.9632,2
+PA van Meekeren,MG Bracewell,0.9614,3
+PD Salt,V Sehwag,0.946,1
+PD Salt,JJ Roy,0.9377,2
+PD Salt,Jatinder Singh,0.9319,3
+PHKD Mendis,BA Stokes,0.8782,1
+PHKD Mendis,TWM Latham,0.8759,2
+PHKD Mendis,MN Samuels,0.8708,3
+PM Liyanagamage,KA Pollard,0.9792,1
+PM Liyanagamage,Mahmudullah,0.9621,2
+PM Liyanagamage,MG Bracewell,0.9573,3
+PP Shaw,AN Cook,0.7737,1
+PP Shaw,JM Bairstow,0.7571,2
+PP Shaw,DP Conway,0.7141,3
+Pargat Singh,Fakhar Zaman,0.9581,1
+Pargat Singh,SC Ganguly,0.9511,2
+Pargat Singh,ME Trescothick,0.9485,3
+R Chopra,JM Bairstow,0.9836,1
+R Chopra,Misbah-ul-Haq,0.962,2
+R Chopra,TM Head,0.8569,3
+R Hekure,MN Samuels,0.7782,1
+R Hekure,DA Miller,0.7776,2
+R Hekure,PD Collingwood,0.7616,3
+R Ravindra,KJ Coetzer,0.8284,1
+R Ravindra,DP Conway,0.8019,2
+R Ravindra,TM Head,0.7775,3
+R Shepherd,BA Stokes,0.9817,1
+R Shepherd,MN Samuels,0.9602,2
+R Shepherd,KA Pollard,0.8864,3
+R Trumpelmann,KA Pollard,0.9788,1
+R Trumpelmann,MG Bracewell,0.9701,2
+R Trumpelmann,Mahmudullah,0.9686,3
+RD Gaikwad,Shubman Gill,0.8397,1
+RD Gaikwad,CR Ervine,0.8266,2
+RD Gaikwad,DA Miller,0.7976,3
+RD Rickelton,AN Cook,0.9602,1
+RD Rickelton,DP Conway,0.9256,2
+RD Rickelton,ME Trescothick,0.8252,3
+Rehan Ahmed,PD Collingwood,0.7625,1
+Rehan Ahmed,RG Sharma,0.7564,2
+Rehan Ahmed,Mushfiqur Rahim,0.7509,3
+S Fouché,BJ Haddin,0.8861,1
+S Fouché,HH Streak,0.8429,2
+S Fouché,Milind Kumar,0.8316,3
+S Movva,HG Munsey,0.941,1
+S Movva,HH Streak,0.9399,2
+S Movva,Haris Sohail,0.9286,3
+S Vesawkar,JM Bairstow,0.8658,1
+S Vesawkar,LMP Simmons,0.8359,2
+S Vesawkar,Misbah-ul-Haq,0.7565,3
+SA Edwards,MN Samuels,0.9116,1
+SA Edwards,Mahmudullah,0.8552,2
+SA Edwards,BA Stokes,0.8536,3
+SA Engelbrecht,Misbah-ul-Haq,0.9177,1
+SA Engelbrecht,JM Bairstow,0.9137,2
+SA Engelbrecht,TM Head,0.8236,3
+SA Wijeratne,JM Bairstow,0.8838,1
+SA Wijeratne,Misbah-ul-Haq,0.8434,2
+SA Wijeratne,TM Head,0.7886,3
+SA Yadav,HG Munsey,0.9875,1
+SA Yadav,Milind Kumar,0.9688,2
+SA Yadav,Haris Sohail,0.9547,3
+SC van Schalkwyk,Misbah-ul-Haq,0.963,1
+SC van Schalkwyk,JM Bairstow,0.9497,2
+SC van Schalkwyk,SPD Smith,0.8142,3
+SE Rutherford,JA Rudolph,0.9623,1
+SE Rutherford,SB Styris,0.962,2
+SE Rutherford,A Flintoff,0.9485,3
+SJ Baard,Jatinder Singh,0.9562,1
+SJ Baard,JJ Roy,0.9301,2
+SJ Baard,V Sehwag,0.9281,3
+SJ Modani,SP Fleming,0.9803,1
+SJ Modani,ST Jayasuriya,0.9768,2
+SJ Modani,ME Trescothick,0.9749,3
+SK Atai,MN Samuels,0.709,1
+SK Atai,EJG Morgan,0.6811,2
+SK Atai,DA Miller,0.6799,3
+SK Patel,AN Cook,0.9826,1
+SK Patel,DP Conway,0.9503,2
+SK Patel,Fakhar Zaman,0.8715,3
+SM Sharma,HH Streak,0.9633,1
+SM Sharma,SR Watson,0.9372,2
+SM Sharma,HG Munsey,0.9179,3
+SN Netravalkar,KA Pollard,0.9764,1
+SN Netravalkar,MG Bracewell,0.9675,2
+SN Netravalkar,Mahmudullah,0.9659,3
+SP Krishnamurthi,DA Miller,0.7947,1
+SP Krishnamurthi,MN Samuels,0.7883,2
+SP Krishnamurthi,PD Collingwood,0.7721,3
+SR Mukkamalla,Sikandar Raza,0.958,1
+SR Mukkamalla,KIC Asalanka,0.9489,2
+SR Mukkamalla,N Pooran,0.9477,3
+SR Taylor,ME Trescothick,0.9783,1
+SR Taylor,ST Jayasuriya,0.9717,2
+SR Taylor,Fakhar Zaman,0.97,3
+SSD Arachchige,JM Bairstow,0.9905,1
+SSD Arachchige,Misbah-ul-Haq,0.96,2
+SSD Arachchige,TM Head,0.8151,3
+SSJ Brooks,JM Bairstow,0.7417,1
+SSJ Brooks,TM Head,0.7287,2
+SSJ Brooks,ML Hayden,0.7264,3
+ST Doheny,JM Bairstow,0.8782,1
+ST Doheny,LMP Simmons,0.8451,2
+ST Doheny,Misbah-ul-Haq,0.7691,3
+SV Samson,Milind Kumar,0.9043,1
+SV Samson,HG Munsey,0.8917,2
+SV Samson,AN Cook,0.8786,3
+Saad Bin Zafar,MG Bracewell,0.9613,1
+Saad Bin Zafar,CL Cairns,0.9602,2
+Saad Bin Zafar,Mahmudullah,0.9573,3
+Saif Hassan,AN Cook,0.8045,1
+Saif Hassan,JM Bairstow,0.758,2
+Saif Hassan,DP Conway,0.7478,3
+Saim Ayub,AN Cook,0.793,1
+Saim Ayub,DP Conway,0.7554,2
+Saim Ayub,V Sehwag,0.7371,3
+Sandeep Goud,MG Bracewell,0.9821,1
+Sandeep Goud,Mahmudullah,0.982,2
+Sandeep Goud,KA Pollard,0.9817,3
+Saqib Zulfiqar,BA Stokes,0.8354,1
+Saqib Zulfiqar,SR Watson,0.7605,2
+Saqib Zulfiqar,HH Streak,0.744,3
+Saud Shakeel,Haris Sohail,0.9575,1
+Saud Shakeel,HG Munsey,0.9563,2
+Saud Shakeel,HH Streak,0.9498,3
+Shakeel Ahmed,HH Streak,0.9611,1
+Shakeel Ahmed,SR Watson,0.9203,2
+Shakeel Ahmed,SPD Smith,0.9088,3
+Shan Masood,R Ravindra,0.6285,1
+Shan Masood,DP Conway,0.591,2
+Shan Masood,AN Cook,0.5859,3
+Shariz Ahmad,HH Streak,0.9656,1
+Shariz Ahmad,SR Watson,0.9277,2
+Shariz Ahmad,HG Munsey,0.9103,3
+Shayan Jahangir,A Flintoff,0.9737,1
+Shayan Jahangir,Mushfiqur Rahim,0.9723,2
+Shayan Jahangir,JA Rudolph,0.9677,3
+Shoaib Khan,Sikandar Raza,0.9399,1
+Shoaib Khan,SR Mukkamalla,0.9212,2
+Shoaib Khan,SS Iyer,0.9011,3
+Shubham Ranjane,Misbah-ul-Haq,0.9911,1
+Shubham Ranjane,JM Bairstow,0.9443,2
+Shubham Ranjane,SPD Smith,0.8124,3
+Shubman Gill,S Dhawan,0.9376,1
+Shubman Gill,Jatinder Singh,0.8181,2
+Shubman Gill,JJ Roy,0.8161,3
+Steven Ryan Taylor,JM Bairstow,0.8144,1
+Steven Ryan Taylor,AN Cook,0.7519,2
+Steven Ryan Taylor,Misbah-ul-Haq,0.7222,3
+Sufyan Mehmood,AN Cook,0.5583,1
+Sufyan Mehmood,R Ravindra,0.5502,2
+Sufyan Mehmood,DP Conway,0.5463,3
+Suraj Kumar,MG Bracewell,0.9766,1
+Suraj Kumar,KA Pollard,0.974,2
+Suraj Kumar,SPD Smith,0.9737,3
+T Banton,Misbah-ul-Haq,0.7659,1
+T Banton,JM Bairstow,0.6952,2
+T Banton,R Ravindra,0.6797,3
+T Kaitano,AN Cook,0.9128,1
+T Kaitano,DP Conway,0.876,2
+T Kaitano,V Sehwag,0.7854,3
+T Marumani,SS Iyer,0.8174,1
+T Marumani,Sikandar Raza,0.817,2
+T Marumani,SR Mukkamalla,0.8122,3
+T Munyonga,DA Miller,0.8031,1
+T Munyonga,MN Samuels,0.8024,2
+T Munyonga,CR Ervine,0.7808,3
+T Stubbs,HG Munsey,0.9863,1
+T Stubbs,Haris Sohail,0.9719,2
+T Stubbs,Milind Kumar,0.9626,3
+T Suri,AN Cook,0.7766,1
+T Suri,JM Bairstow,0.7657,2
+T Suri,DP Conway,0.7307,3
+T de Zorzi,DP Conway,0.9426,1
+T de Zorzi,AN Cook,0.9389,2
+T de Zorzi,HG Munsey,0.8517,3
+TA Blundell,DJ Malan,0.7542,1
+TA Blundell,EJG Morgan,0.7533,2
+TA Blundell,DA Miller,0.7217,3
+TK Patel,Misbah-ul-Haq,0.9597,1
+TK Patel,JM Bairstow,0.9222,2
+TK Patel,SPD Smith,0.8197,3
+Taijul Islam,DA Miller,0.9145,1
+Taijul Islam,CR Ervine,0.9029,2
+Taijul Islam,SPD Smith,0.874,3
+Tanzid Hasan,JJ Roy,0.9489,1
+Tanzid Hasan,Jatinder Singh,0.9439,2
+Tanzid Hasan,V Sehwag,0.9297,3
+Tanzim Hasan Sakib,HH Streak,0.9662,1
+Tanzim Hasan Sakib,SR Watson,0.9323,2
+Tanzim Hasan Sakib,HG Munsey,0.9181,3
+Tayyab Tahir,Misbah-ul-Haq,0.9867,1
+Tayyab Tahir,JM Bairstow,0.9674,2
+Tayyab Tahir,TM Head,0.8169,3
+Towhid Hridoy,SB Styris,0.9747,1
+Towhid Hridoy,JA Rudolph,0.9694,2
+Towhid Hridoy,HE van der Dussen,0.9663,3
+V Aravind,Jatinder Singh,0.9536,1
+V Aravind,JJ Roy,0.9237,2
+V Aravind,CH Gayle,0.9235,3
+V Shukla,Misbah-ul-Haq,0.9785,1
+V Shukla,JM Bairstow,0.9631,2
+V Shukla,HH Streak,0.8242,3
+V Sukumaran,HG Munsey,0.8123,1
+V Sukumaran,HH Streak,0.795,2
+V Sukumaran,SR Watson,0.7774,3
+Vikramjit Singh,Fakhar Zaman,0.9748,1
+Vikramjit Singh,AJ Finch,0.9722,2
+Vikramjit Singh,MJ Guptill,0.9696,3
+W Madhevere,JA Rudolph,0.9732,1
+W Madhevere,N Pooran,0.9643,2
+W Madhevere,SB Styris,0.9579,3
+WA Young,Babar Azam,0.9451,1
+WA Young,SR Tendulkar,0.9161,2
+WA Young,BJ McMullen,0.9042,3
+WG Jacks,CL Cairns,0.9217,1
+WG Jacks,Sikandar Raza,0.9089,2
+WG Jacks,BA Stokes,0.9015,3
+WP Myburgh,AN Cook,0.7665,1
+WP Myburgh,JM Bairstow,0.7323,2
+WP Myburgh,DP Conway,0.6913,3
+Waheed Ahmed,HH Streak,0.9621,1
+Waheed Ahmed,SR Watson,0.9243,2
+Waheed Ahmed,HG Munsey,0.9166,3
+Waseem Muhammad,BKG Mendis,0.9569,1
+Waseem Muhammad,Sikandar Raza,0.909,2
+Waseem Muhammad,Q de Kock,0.9082,3
+Washington Sundar,MG Bracewell,0.9837,1
+Washington Sundar,CL Cairns,0.9826,2
+Washington Sundar,KA Pollard,0.9785,3
+Wasim Ali,MN Samuels,0.8506,1
+Wasim Ali,PD Collingwood,0.8293,2
+Wasim Ali,RG Sharma,0.8039,3
+Y Cariah,Misbah-ul-Haq,0.9691,1
+Y Cariah,JM Bairstow,0.9193,2
+Y Cariah,SPD Smith,0.8256,3
+YS Samra,AN Cook,0.7733,1
+YS Samra,JM Bairstow,0.7571,2
+YS Samra,DP Conway,0.7278,3
+Z Crawley,R Ravindra,0.9108,1
+Z Crawley,KJ Coetzer,0.8773,2
+Z Crawley,DP Conway,0.8062,3
+ZB Lion-Cachet,JM Bairstow,0.9614,1
+ZB Lion-Cachet,Misbah-ul-Haq,0.9021,2
+ZB Lion-Cachet,TM Head,0.8316,3
+ZE Green,RG Sharma,0.8717,1
+ZE Green,PD Collingwood,0.8708,2
+ZE Green,Agha Salman,0.8625,3
+Zawar Farid,KA Pollard,0.9245,1
+Zawar Farid,MN Samuels,0.9006,2
+Zawar Farid,BA Stokes,0.8985,3
+Zeeshan Maqsood,TM Dilshan,0.9868,1
+Zeeshan Maqsood,KIC Asalanka,0.9731,2
+Zeeshan Maqsood,Shakib Al Hasan,0.9678,3

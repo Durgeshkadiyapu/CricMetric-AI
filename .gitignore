@@ -1,7 +1,14 @@
 # data
 data/raw/
-data/processed/
-
+data/processed/win_prob_model.pkl
+data/processed/chromadb/
+cricmetric-assets/
+master_odi.parquet
+plot_*.png
+shap_summary.png
+win_prob_scaler.pkl
+data/processed/xgb_ranking_model.pkl
+data/processed/shap_explainer.pkl
 # environment
 cricmetric_env/
 

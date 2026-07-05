@@ -14,21 +14,51 @@ from langchain.tools import tool
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import SentenceTransformerEmbeddings
-
+from huggingface_hub import hf_hub_download
 load_dotenv()
 
 
+HF_TOKEN = os.getenv("HF_TOKEN")
 
-master_df = pd.read_csv(f"{DATA_PATH}\\master_player_features.csv")
-similarity_df = pd.read_csv(f"{DATA_PATH}\\player_similarity.csv")
-ens_df = pd.read_csv(f"{DATA_PATH}\\ens_scores.csv")
+master_df = pd.read_csv(
+    os.path.join(DATA_PATH, "master_player_features.csv")
+)
 
-with open(f"{DATA_PATH}\\xgb_ranking_model.pkl", "rb") as f:
+similarity_df = pd.read_csv(
+    os.path.join(DATA_PATH, "player_similarity.csv")
+)
+
+ens_df = pd.read_csv(
+    os.path.join(DATA_PATH, "ens_scores.csv")
+)
+
+model_path = hf_hub_download(
+
+    repo_id="durgeshkadiyapu123/cricmetric-assets",
+
+    filename="xgb_ranking_model.pkl",
+
+    repo_type="dataset"
+
+)
+
+explainer_path = hf_hub_download(
+
+    repo_id="durgeshkadiyapu123/cricmetric-assets",
+
+    filename="shap_explainer.pkl",
+
+    repo_type="dataset"
+
+)
+
+with open(model_path, "rb") as f:
     xgb_model = pickle.load(f)
-with open(f"{DATA_PATH}\\shap_explainer.pkl", "rb") as f:
+
+with open(explainer_path, "rb") as f:
     shap_explainer = pickle.load(f)
 
-print("All data and models loaded successfully")
+print("Data and models loaded successfully")
 
 
 # ─── NAME RESOLUTION HELPER ───────────────────────────────────────────────────
@@ -271,57 +301,53 @@ def era_comparator(year: int) -> str:
 
 # ─── RAG SETUP ────────────────────────────────────────────────────────────────
 def build_rag_collections():
-    """Build (or load, if already persisted) the ChromaDB collection for player cards."""
 
     embeddings = SentenceTransformerEmbeddings(
+
         model_name="all-MiniLM-L6-v2"
+
     )
 
-    persist_dir = f"{DATA_PATH}\\chromadb"
-
-    if os.path.exists(persist_dir) and os.listdir(persist_dir):
-        # already embedded on a previous run — just load it, don't re-embed
-        player_vectorstore = Chroma(
-            collection_name="player_cards",
-            embedding_function=embeddings,
-            persist_directory=persist_dir
-        )
-        print(f"Loaded existing player cards collection from {persist_dir}")
-        return player_vectorstore, embeddings
-
-    # first run only — build the docs and embed + persist them
     player_docs = []
+
     for _, row in master_df.iterrows():
+
         doc = f"""
-Player: {row['batter']}
-Overall Rank: #{int(row['FINAL_RANK'])} with CricMetric-AI score {row['FINAL_SCORE']:.2f}
+        Player: {row['batter']} Overall Rank: #{int(row['FINAL_RANK'])}
+        Score: {row['FINAL_SCORE']:.2f}
+        PPI: {row['PPI']:.2f}
+        CFS: {row['CFS']:.2f}
+        ENS: {row['ENS']:.2f}
+        Career Runs: {int(row['career_runs'])}
+        Career Average: {row['career_avg']:.2f}
+        Era Adjusted Average: {row['era_adj_avg']:.2f}
+        Early Collapse Score: {row['s1_score']:.2f}
+        Death Chase Score: {row['s2_score']:.2f}
+        World Cup Score: {row['s3_score']:.2f}
+        Chase Recovery Score: {row['s4_score']:.2f}
+        Win Probability Added:{row['c1_score']:.2f}
+        Match Winning Ratio: {row['c2_score']:.2f}
+        Dominance Score: {row['c3_score']:.2f}
 
-PPI (Pressure Performance): {row['PPI']:.2f}/100
-- S1 Early Collapse score: {row['s1_score']:.2f} (performance when team 3+ wickets down in first 20 overs)
-- S2 Death Chase score: {row['s2_score']:.2f} (performance in overs 30-50 chasing 250+)
-- S3 World Cup score: {row['s3_score']:.2f} (ICC World Cup performance)
-- S4 Chase Recovery score: {row['s4_score']:.2f} (early wickets in winning chases)
-
-CFS (Clutch Factor): {row['CFS']:.2f}/100
-- C1 Win Probability Added: {row['c1_score']:.2f} (match-state change caused by this batter)
-- C2 Match-Winning Ratio: {row['c2_score']:.2f} (top scorer in wins, baseline-adjusted)
-- C3 Dominance Score: {row['c3_score']:.2f} (individual contribution share vs team total)
-
-ENS (Era Normalisation): {row['ENS']:.2f}/100
-- Career runs: {int(row['career_runs'])}
-- Career average: {row['career_avg']:.2f}
-- Era-adjusted average: {row['era_adj_avg']:.2f}
         """.strip()
         player_docs.append(doc)
 
     player_vectorstore = Chroma.from_texts(
+
         texts=player_docs,
+
         embedding=embeddings,
-        collection_name="player_cards",
-        persist_directory=persist_dir
+
+        collection_name="player_cards"
+
     )
 
-    print(f"Player cards collection built and persisted: {len(player_docs)} documents")
+    print(
+
+        f"Built player collection with {len(player_docs)} players"
+
+    )
+
     return player_vectorstore, embeddings
 
 
