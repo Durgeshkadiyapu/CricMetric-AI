@@ -355,7 +355,7 @@ def load_models():
 
     return model, explainer
 
-
+master_df, rising_df, ens_df = load_data()
 model, explainer = load_models()
 
 
