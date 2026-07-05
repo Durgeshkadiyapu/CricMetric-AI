@@ -1,3 +1,4 @@
+from huggingface_hub import hf_hub_download
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -6,7 +7,6 @@ import plotly.graph_objects as go
 import pickle
 import shap
 import sys
-sys.path.append(r"D:\CricMetric-AI\app")
 from agent import create_cricmetric_agent
 import os
 sys.path.append(os.path.dirname(__file__))
@@ -333,19 +333,28 @@ def load_data():
     ens    = pd.read_csv(os.path.join(DATA_PATH, "ens_scores.csv"))
     return master, rising, ens
 
+
+
 @st.cache_resource
 def load_models():
 
-    with open(
-        os.path.join(DATA_PATH, "xgb_ranking_model.pkl"),"rb") as f:
+    model_path = hf_hub_download(
+
+        repo_id="durgeshkadiyapu123/cricmetric-assets",
+
+        filename="xgb_ranking_model.pkl",
+
+        repo_type="dataset"
+
+    )
+
+    with open(model_path, "rb") as f:
         model = pickle.load(f)
 
     explainer = shap.TreeExplainer(model)
 
     return model, explainer
 
-
-master_df, rising_df, ens_df = load_data()
 
 model, explainer = load_models()
 
