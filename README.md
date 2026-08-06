@@ -1,4 +1,5 @@
 
+---
 title: CricMetric-AI
 emoji: 🏏
 colorFrom: blue
@@ -6,6 +7,7 @@ colorTo: green
 sdk: docker
 app_port: 8501
 pinned: false
+---
 # CricMetric-AI 🏏
 
 > **Context-Aware ODI Batter Ranking System**  
