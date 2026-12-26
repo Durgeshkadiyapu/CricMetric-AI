@@ -1,4 +1,3 @@
-
 ---
 title: CricMetric-AI
 emoji: 🏏
@@ -8,215 +7,93 @@ sdk: docker
 app_port: 8501
 pinned: false
 ---
-# CricMetric-AI 🏏
 
-> **Context-Aware ODI Batter Ranking System**  
-> Rankings built on context, not just runs.
+# CricMetric AI 🏏
 
-[![Live Demo](https://img.shields.io/badge/🤗%20HuggingFace-Live%20Demo-blue)](https://huggingface.co/spaces/Durgeshkadiyapu/CricMetric-AI)
-[![GitHub](https://img.shields.io/badge/GitHub-CricMetric--AI-green)](https://github.com/Durgeshkadiyapu/CricMetric-AI)
+A retrospective ODI batting index built from recorded deliveries. The seven-page Streamlit app uses a local snapshot. The [hosted release](https://huggingface.co/spaces/durgeshkadiyapu123/CricMetric-AI) and [public repository](https://github.com/Durgeshkadiyapu/CricMetric-AI) may show earlier results.
 
-## Overview
+## What the index measures
 
-CricMetric-AI evaluates every ODI batter across **1.3 million balls** from **2,544 matches** (2002–2026) through three context-aware dimensions that traditional averages cannot capture:
+The snapshot covers 2,544 recorded matches and 1,349,408 delivery events from 27 June 2002 to 10 June 2026. The sample excludes Afghanistan matches and some careers are incomplete. The 474 qualified batters faced at least 582 non-wide balls, the integer 75th percentile among batters with a ball faced. Counts refer to recorded batting appearances, including zero-ball appearances at either end. They cannot establish total caps or official debut dates.
 
-| Component | Weight | What it measures |
-|---|---|---|
-| **PPI** — Pressure Performance Index | 35% | Performance across 4 specific high-pressure situations |
-| **CFS** — Clutch Factor Score | 35% | Match-winning impact using Win Probability Added |
-| **ENS** — Era Normalisation Score | 30% | Era-adjusted quality against era-adjusted opposition |
+| Pillar | Weight | Components within the pillar |
+|---|---:|---|
+| Pressure Performance Index (PPI) | 35% | Early collapse 25%, contested chase 30%, World Cup 25%, winning chase recovery 20% |
+| Clutch Factor Score (CFS) | 35% | Individual win probability added 40%, top-score impact 35%, dominance 25% |
+| Era Normalisation Score (ENS) | 30% | Era-adjusted average 35%, log run volume 30%, opposition quality 35% |
 
-### Key Results
-- **#1 Ranked:** V Kohli (80.28) — elite across all three dimensions
-- **ICC Validation:** Pearson r = 0.74 against independent ICC ratings (218 batters)
-- **XGBoost R²:** 0.59 predicting ICC peak ratings from our features
-- **Win Probability Model:** Calibrated Random Forest AUC = 0.85
+Round the weighted sum to two decimals. Rank equals one plus the number of higher rounded scores. Equal scores share a position. An unobserved pressure situation receives a pooled estimate. See [participation and evidence](PHASE5C.md) and [attribution](RANKING.md) for assumptions. The early phase reports document earlier experiments. The scripts and this snapshot supersede notebook outputs and historical release tables.
 
----
+### Current top ten
 
-## Architecture
+| Rank | Batter | Score |
+|---:|---|---:|
+| 1 | V Kohli | 79.90 |
+| 2 | AB de Villiers | 69.13 |
+| 3 | KC Sangakkara | 68.61 |
+| 4 | RG Sharma | 67.09 |
+| 5 | SR Tendulkar | 60.90 |
+| 6 | LRPL Taylor | 60.74 |
+| 7 | Shakib Al Hasan | 60.56 |
+| 8 | DJ Mitchell | 60.02 |
+| 9 | A Symonds | 59.35 |
+| 10 | Babar Azam | 58.47 |
 
-```
-CricMetric-AI/
-├── data/
-│   ├── raw/odis/          # 2,544 Cricsheet CSV files
-│   ├── raw/worldcup/      # 265 ICC World Cup CSV files
-│   └── processed/         # Parquet + CSV outputs
-├── notebooks/
-│   ├── 01_data_loading.ipynb
-│   ├── 02_feature_engineering.ipynb
-│   ├── 03_win_probability_model.ipynb
-│   └── 04_ranking_model.ipynb
-├── app/
-│   ├── app.py             # Streamlit dashboard (7 pages)
-│   └── agent.py           # LangChain agentic layer
-└── requirements.txt
-```
+### Model evaluation
 
----
+* Win probability uses match-disjoint folds for attribution. A separate chronological check on 2022–25 gives ROC AUC 0.807 for the innings logistic model. A random delivery split serves only as a leakage diagnostic. The [earlier evaluation](WP_VALIDATION.md) reports a different logistic specification. WPA leaves unassigned events in a residual.
+* The fixed index has Pearson r = 0.741 against 233 players' highest usable January ICC ratings. Standardized Ridge regression with alpha 1 on ten scored features has five-fold pooled MAE 40.39 rating points and R² 0.724. Ordinary linear regression scores 40.48 MAE and XGBoost 42.51. The same benchmark informed selection. Shared match history and full-period features can postdate the target. These results measure retrospective agreement and do not demonstrate forecasting performance.
+* The player profile explains the weighted formula separately from the full-sample Ridge estimate and optional XGBoost Tree SHAP chart. Neither fitted model sets player ranks. Use XGBoost 3.2.0 in both environments. The 2.0.3 reader silently lost the fitted intercept for this model. The app uses native Tree SHAP contributions and tests the stored prediction reference as well as additivity. Similarity uses cosine proximity over the ten scored features.
 
-## Three Pillars
+## Run the dashboard
 
-### 🎯 PPI — Pressure Performance Index (35%)
+Use Python 3.11 and the current local source tree. If the Windows py launcher is missing, use the full path to each Python executable for environment creation. Commands use PowerShell from the repository root. On other platforms use the corresponding environment's bin/python.
 
-Measures how batters perform in **4 specific high-pressure situations** using **Bayesian shrinkage** for statistical reliability:
+~~~powershell
+py -3.11 -m venv .venv-app
+.\.venv-app\Scripts\python -m pip install -r requirements.txt
+.\.venv-app\Scripts\python -m pip check
+.\.venv-app\Scripts\python -m streamlit run app/app.py
+~~~
 
-| Situation | Filter | Metric |
-|---|---|---|
-| S1 Early Collapse | 3+ wickets down, first 20 overs | Bayesian avg + SR + volume |
-| S2 Death Chase | Overs 30–50, chasing 250+ | Bayesian SR + win% + runs/innings |
-| S3 World Cup | ICC World Cup matches | Bayesian avg + consistency |
-| S4 Chase Recovery | Early wickets in won chases | Bayesian SR + runs/innings |
+The app requires the Python files under app, scripts/icc_identities.csv and all six files under data/processed/dashboard. The manifest contains the fitted Ridge parameters and SHA-256 checks for the four tables and XGBoost model. Restart Streamlit after replacing a snapshot. No raw data, historical pickle files or API key are required to browse the app or ask standard questions.
 
-**Key design decision:** All thresholds derived statistically (percentiles of actual distributions) — no arbitrary values anywhere.
+The assistant uses eight tools. Exact names and reviewed aliases resolve to player IDs. Shared surnames prompt for clarification. Unusual single-player phrasing can optionally use Groq for tool routing when GROQ_API_KEY is provided privately. Generated text does not provide statistics. Unsupported questions may require rephrasing. Named cards use exact ID retrieval. Topic search uses cached sentence-transformers/all-MiniLM-L6-v2 or local TF-IDF if the embeddings are unavailable. Chroma stores the cards except on Windows Python 3.11, where a reproducible native upsert crash requires LangChain’s in-memory store. Those retrieval modes can return different topic matches. The Dockerfile copies only the runtime files and contains no preloaded model cache. Never include credentials in source or image files.
 
-### ⚡ CFS — Clutch Factor Score (35%)
+## Rebuild the research snapshot
 
-Measures whether a batter's performance **actually translates to wins**:
+Use a separate Python 3.14.5 environment with requirements-phase5.txt (includes requirements-wp.txt). Rebuilding replaces generated outputs. Use a separate working copy to preserve current results. Keep these inputs available.
 
-- **C1 Win Probability Added (WPA):** Self-trained Random Forest (AUC 0.85) computes win probability at every ball. WPA = change in win probability during each batter's innings. Combined score = 60% total WPA + 40% Bayesian avg WPA
-- **C2 Match-Winning Ratio:** Frequency of being top scorer in wins, baseline-adjusted for team strength (corrects for "playing in a dominant team" bias)
-- **C3 Dominance Score:** Contribution share vs team batting total using scaling thresholds (25%/30%/35%/40% for <100/100-200/200-300/300+ totals)
+* data/raw/odis/*.csv contains the [Cricsheet Original CSV](https://cricsheet.org/format/csv_original/) files, one per match ID. The filenames in data/raw/worldcup/*.csv select the World Cup subset. See [state construction](STATE.md).
+* data/raw/icc_rankings.csv contains the January records. Keep the reviewed team and player crosswalk in scripts/icc_identities.csv.
+* data/processed/master_player_features.csv is the historical 475-row comparison input. Keep it separate from the generated dashboard. A public clone without the matching raw snapshot cannot reproduce the published numbers from scratch.
 
-### 📈 ENS — Era Normalisation Score (30%)
+~~~powershell
+py -3.14 -m venv .venv-research
+$p = ".\.venv-research\Scripts\python.exe"
+& $p -m pip install -r requirements-phase5.txt
+& $p -m pip check
+& $p scripts/build_state.py
+& $p scripts/evaluate_wp.py
+& $p scripts/report_wp.py
+& $p scripts/ranking.py
+& $p scripts/phase5.py
+& $p scripts/prepare_dashboard.py
+& $p scripts/compare_icc.py data/processed/phase5/icc_folds.csv
+& $p -m unittest discover -s tests -v
+~~~
 
-Adjusts for the fact that **300 in 2003 ≠ 300 in 2023**:
+Stop on any error. The evaluation uses one BLAS thread for the float32 logistic fit and deterministic tree ordering for probability averaging. It trains forests and logistic models across eight split plans and can take considerable time. The comparison uses ten five-fold partitions, seeds 42–51. Outcome tables, folds, calibration and reconciliation checks live under data/processed/{state,wp_evaluation,ranking_review,phase5}. The dashboard reads only the compact export. The notebooks document earlier experiments. Some write historical artifacts, so keep them separate from this rebuild.
 
-- **Era-adjusted average:** Player average normalised against yearly league scoring rate
-- **Career volume:** Log-scaled career runs (prevents one extreme outlier from dominating)
-- **Opposition quality:** Era-adjusted bowling economy + strike rate, restricted to ICC Full Members (removes Associate nation inflation)
+Run both UI suites with the serving interpreter. The independent Ridge refit requires the local phase5 table. Research-only environments skip optional UI and agent tests. The chat tests run offline.
 
----
-
-## Methodology Highlights
-
-### Bayesian Shrinkage (replaces hard thresholds)
-Instead of excluding batters below arbitrary sample-size cutoffs, we apply:
-```
-bayesian_metric = (observed + k × league_average) / (n + k)
-```
-Low sample → pulled toward mean. High sample → stays near observed. All 475 qualified batters retained.
-
-### Win Probability Model
-- Algorithm: Calibrated Random Forest (isotonic calibration)
-- Features: innings, over, cumulative runs/wickets, balls remaining, runs remaining, RRR, current RR
-- Training: 1,349,408 balls, 80/20 split
-- AUC: 0.8488
-- Sanity-checked against real cricket scenarios (e.g. need 5 off 12 with 1 wicket = 77.5%)
-
-### ICC Validation
-- Manually compiled year-by-year ICC Top 50 ODI batting rankings (Jan 1, 2002–2026)
-- Name matching: last name + first initial (avoids surname collision bugs)
-- 218 of 475 batters accurately matched
-- Pearson r = 0.74, Spearman r = 0.71 (p < 0.000001)
-
-### No-Result & D/L Match Fix
-- Extracted `outcome`, `match_winner`, `dl_method` from Cricsheet metadata
-- Excluded 101 no-result matches from all win/loss calculations
-- Used metadata winner for 219 D/L matches (instead of incorrect score comparison)
-
----
-
-## Dashboard — 7 Pages
-
-| Page | Description |
-|---|---|
-| 🏠 Overview | Project explanation, methodology, validation metrics |
-| 🏆 Rankings | Top 475 batters with filters and score breakdown |
-| 🔍 Player Profile | Deep dive with radar chart and SHAP explanation |
-| ⚔️ Head to Head | Side-by-side comparison of any 2 batters |
-| ⭐ Player Similarity | Cosine similarity network across 475 batters |
-| 📊 Era Explorer | Scoring trends and era difficulty across 2002–2026 |
-| 🤖 AI Assistant | LangChain agent with 7 tools + ChromaDB RAG |
-
----
-
-## AI Agent
-
-Powered by **LangChain** with **Groq Llama3** and **7 callable tools**:
-
-```python
-tools = [
-    stats_fetcher,          # Query any player's complete stats
-    ranking_tool,           # Get top N by any metric
-    shap_explainer_tool,    # Explain ranking drivers via SHAP
-    head_to_head_tool,      # Compare any 2 players
-    similarity_tool,        # Find similar batters
-    era_comparator,         # Era difficulty analysis
-    player_knowledge_search # RAG on 475 player cards (ChromaDB)
-]
-```
-
-Example queries:
-- *"Why does Kohli rank above Tendulkar?"*
-- *"Who are the top 5 death chase specialists?"*
-- *"Was 2003 a harder scoring era than 2015?"*
-
----
-
-## Final Rankings (Top 10)
-
-| Rank | Batter | Score | PPI | CFS | ENS |
-|---|---|---|---|---|---|
-| 1 | V Kohli | 80.28 | 76.52 | 90.19 | 73.10 |
-| 2 | RG Sharma | 70.93 | 66.74 | 75.93 | 70.00 |
-| 3 | AB de Villiers | 68.82 | 69.37 | 65.36 | 72.22 |
-| 4 | KC Sangakkara | 65.59 | 62.60 | 64.32 | 70.56 |
-| 5 | MS Dhoni | 61.17 | 61.62 | 52.99 | 70.19 |
-| 6 | Babar Azam | 59.67 | 48.19 | 63.23 | 68.92 |
-| 7 | Q de Kock | 58.96 | 45.86 | 64.91 | 67.31 |
-| 8 | TM Dilshan | 58.95 | 49.00 | 62.34 | 66.60 |
-| 9 | HM Amla | 58.76 | 45.07 | 63.77 | 68.88 |
-| 10 | SR Tendulkar | 58.61 | 45.88 | 60.51 | 71.26 |
-
----
-
-## Setup
-
-```bash
-git clone https://github.com/Durgeshkadiyapu/CricMetric-AI
-cd CricMetric-AI
-pip install -r requirements.txt
-
-# Download Cricsheet ODI data to data/raw/odis/
-# Run notebooks in order: 01 → 02 → 03 → 04
-
-# Launch dashboard
-streamlit run app/app.py
-```
-
-**Environment variables** (`.env`):
-```
-GROQ_API_KEY=your_groq_api_key
-```
-
----
-
-## Tech Stack
-
-```
-Data:        Pandas, NumPy, PyArrow (Parquet)
-ML:          Scikit-learn, XGBoost, SHAP
-Dashboard:   Streamlit, Plotly
-Agent:       LangChain, Groq, ChromaDB, Sentence-Transformers
-Validation:  SciPy, ICC Rankings (manual compilation)
-```
-
----
-
-## Known Limitations
-
-- Dataset starts 2002 — pre-2002 careers (Tendulkar 1989–2001, Lara) underrepresented
-- No ball-by-ball data for rain-affected/abandoned matches
-- Rising star trajectory model removed — insufficient career data for 2019+ debutants
-- No live data feed — historical analysis only
-- Player birth dates not available in Cricsheet (affects age-based analysis)
-
----
+~~~powershell
+.\.venv-app\Scripts\python -m unittest discover -s tests -p test_dashboard.py -v
+.\.venv-app\Scripts\python -m unittest discover -s tests -p test_chat.py -v
+~~~
 
 ## Author
 
-**Kadiyapu Durgesh Kumar**  
-B.Tech CSE (AI & ML Minor) — VIT-AP University, Amaravati (2028)  
-
-*Targeting Full Stack AI Engineer roles | github.com/Durgeshkadiyapu*
+**Kadiyapu Durgesh Kumar**
+B.Tech CSE (AI & ML Minor) — VIT-AP University, Amaravati (2028)
+[GitHub](https://github.com/Durgeshkadiyapu)

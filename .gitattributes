@@ -1,1 +1,4 @@
 data/processed/win_prob_model.pkl filter=lfs diff=lfs merge=lfs -text
+# Preserve bytes checked by dashboard/manifest.json on Windows and Linux.
+data/processed/dashboard/*.parquet -text
+data/processed/dashboard/icc_xgb.json -text

@@ -27,3 +27,10 @@ __pycache__/
 # system
 .DS_Store
 Thumbs.db
+data/processed/state/
+data/processed/wp_evaluation/
+data/processed/ranking_review/
+
+data/processed/phase5/
+.venv-app/
+.venv-research/

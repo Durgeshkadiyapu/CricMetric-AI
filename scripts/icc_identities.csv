@@ -1,0 +1,268 @@
+Team,Player,batter_id,batter,team_check
+Afghanistan,Asghar AFGHAN,,,
+Afghanistan,Azmatullah OMARZAI,,,
+Afghanistan,Hashmatullah SHAHIDI,,,
+Afghanistan,Ibrahim ZADRAN,,,
+Afghanistan,Mohammad NABI,,,
+Afghanistan,Mohammad SHAHZAD,,,
+Afghanistan,Najibullah ZADRAN,,,
+Afghanistan,Rahmanullah GURBAZ,,,
+Afghanistan,Rahmat SHAH,,,
+Australia,Aaron FINCH,b8d490fd,AJ Finch,Australia
+Australia,Adam GILCHRIST,2b6e6dec,AC Gilchrist,Australia
+Australia,Alex CAREY,69d03465,AT Carey,Australia
+Australia,Andrew SYMONDS,bd77eb62,A Symonds,Australia
+Australia,Brad HADDIN,b0c772ee,BJ Haddin,Australia
+Australia,Callum FERGUSON,9b4935c8,CJ Ferguson,Australia
+Australia,Cameron WHITE,d0513f63,CL White,Australia
+Australia,Damien MARTYN,69762509,DR Martyn,Australia
+Australia,Darren LEHMANN,53fe6ee4,DS Lehmann,Australia
+Australia,David HUSSEY,fd835ab3,DJ Hussey,Australia
+Australia,David WARNER,dcce6f09,DA Warner,Australia
+Australia,George BAILEY,5056011d,GJ Bailey,Australia
+Australia,Glenn MAXWELL,b681e71e,GJ Maxwell,Australia
+Australia,James FAULKNER,808f425a,JP Faulkner,Australia
+Australia,Marcus STOINIS,d9273ee7,MP Stoinis,Australia
+Australia,Mark WAUGH,,,
+Australia,Marnus LABUSCHAGNE,fa433be6,M Labuschagne,Australia
+Australia,Matthew HAYDEN,d8699ab7,ML Hayden,Australia
+Australia,Michael BEVAN,c500ec39,MG Bevan,Australia
+Australia,Michael CLARKE,f842c2cf,MJ Clarke,Australia
+Australia,Michael HUSSEY,48fd7349,MEK Hussey,Australia
+Australia,Mitchell MARSH,3d8feaf8,MR Marsh,Australia
+Australia,Ricky PONTING,7d415ea5,RT Ponting,Australia
+Australia,Shane WATSON,4329fbb5,SR Watson,Australia
+Australia,Steve SMITH,30a45b23,SPD Smith,Australia
+Australia,Steve WAUGH,,,
+Australia,Steven SMITH,30a45b23,SPD Smith,Australia
+Australia,Travis HEAD,12b610c2,TM Head,Australia
+Australia,Usman KHAWAJA,331ea488,UT Khawaja,Australia
+Bangladesh,Aftab AHMED,53bc7b84,Aftab Ahmed,Bangladesh
+Bangladesh,Anamul HAQUE,72b245dd,Anamul Haque,Bangladesh
+Bangladesh,Litton DAS,0404d43c,Liton Das,Bangladesh
+Bangladesh,MAHMUDULLAH,bf1d7d3e,Mahmudullah,Bangladesh
+Bangladesh,Mohammad ASHRAFUL,2bb09eb2,Mohammad Ashraful,Bangladesh
+Bangladesh,Mushfiqur RAHIM,a94e08ea,Mushfiqur Rahim,Bangladesh
+Bangladesh,Najmul HOSSAIN SHANTO,1274d7ab,Nazmul Hossain Shanto,Bangladesh
+Bangladesh,Nasir HOSSAIN,6eea0b32,Nasir Hossain,Bangladesh
+Bangladesh,Shahriar NAFEES,b9c225c2,Shahriar Nafees,Bangladesh
+Bangladesh,Shakib AL HASAN,7dc35884,Shakib Al Hasan,Bangladesh
+Bangladesh,Soumya SARKAR,4d9f9686,Soumya Sarkar,Bangladesh
+Bangladesh,Tamim IQBAL,3b041a12,Tamim Iqbal,Bangladesh
+Bangladesh,Tawhid HRIDOY,9e52a414,Towhid Hridoy,Bangladesh
+Canada,Ashish BAGAI,112959b2,A Bagai,Canada
+England,Alec STEWART,,,
+England,Alex HALES,92aeac25,AD Hales,England
+England,Andrew FLINTOFF,ddc0828d,A Flintoff,England
+England,Andrew STRAUSS,b68d14a9,AJ Strauss,England
+England,Ben DUCKETT,5f26f677,BM Duckett,England
+England,Ben STOKES,e087956b,BA Stokes,England
+England,Craig KIESWETTER,1e960f2a,C Kieswetter,England
+England,Dawid MALAN,ad9c32a2,DJ Malan,England
+England,Eoin MORGAN,d2a6c0e6,EJG Morgan,England
+England,Graham THORPE,,,
+England,Harry BROOK,4ae1755b,HC Brook,England
+England,Ian BELL,33155d1b,IR Bell,England
+England,Jason ROY,d1c36f5c,JJ Roy,England
+England,Joe ROOT,a343262c,JE Root,England
+England,Jonathan TROTT,ac7fa28f,IJL Trott,England
+England,Jonny BAIRSTOW,abb83e27,JM Bairstow,England
+England,Jos BUTTLER,99b75528,JC Buttler,England
+England,Kevin PIETERSEN,39f01cdb,KP Pietersen,England
+England,Marcus TRESCOTHICK,ea42ddb9,ME Trescothick,England
+England,Michael VAUGHAN,6e1b1ec0,MP Vaughan,England
+England,Nasser HUSSAIN,,,
+England,Nick KNIGHT,,,
+England,Owais SHAH,7bf96684,OA Shah,England
+England,Paul COLLINGWOOD,a386e91b,PD Collingwood,England
+England,Ravi BOPARA,7ca5e05d,RS Bopara,England
+England,Sir Alastair COOK,f41598c1,AN Cook,England
+England,Vikram SOLANKI,7ee2ce62,VS Solanki,England
+ICC World XI,Brian LARA,d5403021,BC Lara,West Indies
+ICC World XI,Chris GAYLE,db584dad,CH Gayle,West Indies
+India,Ajinkya RAHANE,29e95537,AM Rahane,India
+India,Gautam GAMBHIR,bb345e0b,G Gambhir,India
+India,Hardik PANDYA,dbe50b21,HH Pandya,India
+India,Ishan KISHAN,752f7486,Ishan Kishan,India
+India,KL RAHUL,b17e2f24,KL Rahul,India
+India,Kedar JADHAV,99d63244,KM Jadhav,India
+India,MS DHONI,4a8a2e3b,MS Dhoni,India
+India,Mohammad KAIF,d84378a4,M Kaif,India
+India,Rahul DRAVID,0184dc35,R Dravid,India
+India,Rohit SHARMA,740742ef,RG Sharma,India
+India,Sachin TENDULKAR,d2c2b2d5,SR Tendulkar,India
+India,Shikhar DHAWAN,0a476045,S Dhawan,India
+India,Shreyas IYER,85ec8e33,SS Iyer,India
+India,Shubman GILL,b4b99816,Shubman Gill,India
+India,Sourav GANGULY,725529bc,SC Ganguly,India
+India,Suresh RAINA,1dc12ab9,SK Raina,India
+India,VVS LAXMAN,de8cce37,VVS Laxman,India
+India,Virat KOHLI,ba607b88,V Kohli,India
+India,Virender SEHWAG,8ba8195d,V Sehwag,India
+India,Yuvraj SINGH,1c914163,Yuvraj Singh,India
+Ireland,Andy BALBIRNIE,6ef13460,A Balbirnie,Ireland
+Ireland,Ed JOYCE,a48fc79d,EC Joyce,Ireland
+Ireland,Harry TECTOR,59ea70a4,HT Tector,Ireland
+Ireland,Kevin O'BRIEN,243431b5,KJ O'Brien,Ireland
+Ireland,Paul STIRLING,cf494ffe,PR Stirling,Ireland
+Ireland,William PORTERFIELD,ec02b798,WTS Porterfield,Ireland
+Namibia,Gerhard ERASMUS,95a5e066,MG Erasmus,Namibia
+Namibia,Michael VAN LINGEN,7eb36269,M van Lingen,Namibia
+Netherlands,Max O'DOWD,b699df47,MP O'Dowd,Netherlands
+Netherlands,Ryan TEN DOESCHATE,4ec07775,RN ten Doeschate,Netherlands
+Netherlands,Scott EDWARDS,b59db04f,SA Edwards,Netherlands
+Netherlands,Tom COOPER,2318ba22,TLW Cooper,Netherlands
+New Zealand,Brendon MCCULLUM,b8a55852,BB McCullum,New Zealand
+New Zealand,Chris CAIRNS,0b130202,CL Cairns,New Zealand
+New Zealand,Chris HARRIS,,,
+New Zealand,Colin DE GRANDHOMME,94d7f855,C de Grandhomme,New Zealand
+New Zealand,Corey ANDERSON,8abdf100,CJ Anderson,New Zealand
+New Zealand,Craig MCMILLAN,f5390243,CD McMillan,New Zealand
+New Zealand,Daryl MITCHELL,eade4650,DJ Mitchell,New Zealand
+New Zealand,Devon CONWAY,df5a6881,DP Conway,New Zealand
+New Zealand,Finn ALLEN,bf74b130,FH Allen,New Zealand
+New Zealand,Glenn PHILLIPS,9a46c4e5,GD Phillips,New Zealand
+New Zealand,Grant ELLIOTT,c03449e0,GD Elliott,New Zealand
+New Zealand,Hamish MARSHALL,70542bef,HJH Marshall,New Zealand
+New Zealand,Henry NICHOLLS,03521fd3,HM Nicholls,New Zealand
+New Zealand,Jacob ORAM,3eac9d95,JDP Oram,New Zealand
+New Zealand,James NEESHAM,9219eff0,JDS Neesham,New Zealand
+New Zealand,Jamie HOW,fd8f11e9,JM How,New Zealand
+New Zealand,Jesse RYDER,91ffa6c6,JD Ryder,New Zealand
+New Zealand,Kane WILLIAMSON,d027ba9f,KS Williamson,New Zealand
+New Zealand,Lou VINCENT,2764133a,L Vincent,New Zealand
+New Zealand,Martin GUPTILL,2be41edb,MJ Guptill,New Zealand
+New Zealand,Mathew SINCLAIR,,,
+New Zealand,Mitchell SANTNER,e4a0deae,MJ Santner,New Zealand
+New Zealand,Nathan ASTLE,99639abf,NJ Astle,New Zealand
+New Zealand,Peter FULTON,10a2a1ff,PG Fulton,New Zealand
+New Zealand,Rachin RAVINDRA,ba5e1069,R Ravindra,New Zealand
+New Zealand,Ross TAYLOR,b61a3e1a,LRPL Taylor,New Zealand
+New Zealand,Scott STYRIS,57efa3be,SB Styris,New Zealand
+New Zealand,Stephen FLEMING,eea6b7f1,SP Fleming,New Zealand
+New Zealand,Tom LATHAM,e824e6ee,TWM Latham,New Zealand
+New Zealand,Will YOUNG,8afe73e2,WA Young,New Zealand
+Oman,Aqib ILYAS,b3b39bed,Aqib Ilyas,Oman
+Oman,Jatinder SINGH,b80dd12c,Jatinder Singh,Oman
+Oman,Zeeshan MAQSOOD,34464143,Zeeshan Maqsood,Oman
+Pakistan,Abdul RAZZAQ,390ff45b,Abdul Razzaq,Pakistan
+Pakistan,Ahmed SHEHZAD,f8fd6e3f,Ahmed Shehzad,Pakistan
+Pakistan,Azhar ALI,211de69f,Azhar Ali,Pakistan
+Pakistan,Babar AZAM,8a75e999,Babar Azam,Pakistan
+Pakistan,Fakhar ZAMAN,1777c020,Fakhar Zaman,Pakistan
+Pakistan,Haris SOHAIL,7cd0a092,Haris Sohail,Pakistan
+Pakistan,IMAM-UL-HAQ,40c041ea,Imam-ul-Haq,Pakistan
+Pakistan,INZAMAM-UL-HAQ,b9a3d8c6,Inzamam-ul-Haq,Pakistan
+Pakistan,Imad WASIM,9cb8d7a6,Imad Wasim,Pakistan
+Pakistan,Imran FARHAT,480ed517,Imran Farhat,Pakistan
+Pakistan,Kamran AKMAL,ff077124,Kamran Akmal,Pakistan
+Pakistan,MISBAH-UL-HAQ,7eae4418,Misbah-ul-Haq,Pakistan
+Pakistan,Mohammad HAFEEZ,9ab63e7b,Mohammad Hafeez,Pakistan
+Pakistan,Mohammad RIZWAN,2f26ac1a,Mohammad Rizwan,Pakistan
+Pakistan,Mohammad YOUSUF,e237b28c,Mohammad Yousuf,Pakistan
+Pakistan,Nasir JAMSHED,4c4a06fb,Nasir Jamshed,Pakistan
+Pakistan,Saeed ANWAR,,,
+Pakistan,Saim AYUB,33609a8c,Saim Ayub,Pakistan
+Pakistan,Saleem ELAHI,,,
+Pakistan,Salman AGHA,89c16049,Agha Salman,Pakistan
+Pakistan,Salman BUTT,4d6d6280,Salman Butt,Pakistan
+Pakistan,Sarfaraz AHMED,2254ab79,Sarfraz Ahmed,Pakistan
+Pakistan,Shahid AFRIDI,0dc00542,Shahid Afridi,Pakistan
+Pakistan,Shoaib MALIK,64c34cd0,Shoaib Malik,Pakistan
+Pakistan,Umar AKMAL,fd2bf2a0,Umar Akmal,Pakistan
+Pakistan,Yasir HAMEED,f144d99b,Yasir Hameed,Pakistan
+Pakistan,Younis KHAN,33cb3411,Younis Khan,Pakistan
+Papua New Guinea,Assad VALA,72e60730,A Vala,Papua New Guinea
+Scotland,Calum MACLEOD,9c376401,CS MacLeod,Scotland
+Scotland,George MUNSEY,ff014c34,HG Munsey,Scotland
+Scotland,Kyle COETZER,85d8110a,KJ Coetzer,Scotland
+Scotland,Richie BERRINGTON,e21bc7f3,RD Berrington,Scotland
+South Africa,AB DE VILLIERS,c4487b84,AB de Villiers,South Africa
+South Africa,Aiden MARKRAM,6a26221c,AK Markram,South Africa
+South Africa,Ashwell PRINCE,035cb925,AG Prince,South Africa
+South Africa,Boeta DIPPENAAR,98ecf62a,HH Dippenaar,South Africa
+South Africa,David MILLER,d67d5f00,DA Miller,South Africa
+South Africa,Faf DU PLESSIS,3355b542,F du Plessis,South Africa
+South Africa,Farhaan BEHARDIEN,dce2019b,F Behardien,South Africa
+South Africa,Gary KIRSTEN,,,
+South Africa,Graeme SMITH,72861603,GC Smith,South Africa
+South Africa,Hashim AMLA,e798611a,HM Amla,South Africa
+South Africa,Heinrich KLAASEN,235c2bb6,H Klaasen,South Africa
+South Africa,Herschelle GIBBS,e1d1b294,HH Gibbs,South Africa
+South Africa,JP DUMINY,2e8994e7,JP Duminy,South Africa
+South Africa,Jacques KALLIS,86dc8f2e,JH Kallis,South Africa
+South Africa,Jacques RUDOLPH,42537f07,JA Rudolph,South Africa
+South Africa,Janneman MALAN,f76d7466,JN Malan,South Africa
+South Africa,Jonty RHODES,,,
+South Africa,Justin KEMP,6581d753,JM Kemp,South Africa
+South Africa,Lance KLUSENER,,,
+South Africa,Mark BOUCHER,f3cb53a1,MV Boucher,South Africa
+South Africa,Matthew BREETZKE,35f173a0,MP Breetzke,South Africa
+South Africa,Neil MCKENZIE,,,
+South Africa,Quinton DE KOCK,372455c4,Q de Kock,South Africa
+South Africa,Rassie VAN DER DUSSEN,9948e262,HE van der Dussen,South Africa
+South Africa,Rilee ROSSOUW,cad00a4d,RR Rossouw,South Africa
+South Africa,Shaun POLLOCK,88fccd6c,SM Pollock,South Africa
+South Africa,Temba BAVUMA,9ffd1ac1,T Bavuma,South Africa
+South Africa,Tony DE ZORZI,d3a1c63d,T de Zorzi,South Africa
+Sri Lanka,Angelo MATHEWS,896d78ad,AD Mathews,Sri Lanka
+Sri Lanka,Aravinda DE SILVA,,,
+Sri Lanka,Avishka FERNANDO,9550470d,WIA Fernando,Sri Lanka
+Sri Lanka,Avishka GUNAWARDENE,,,
+Sri Lanka,Chamara SILVA,1be70c88,LPC Silva,Sri Lanka
+Sri Lanka,Charith ASALANKA,732c038e,KIC Asalanka,Sri Lanka
+Sri Lanka,Danushka GUNATHILAKA,509a7ca1,MD Gunathilaka,Sri Lanka
+Sri Lanka,Dasun SHANAKA,3ff033bb,MD Shanaka,Sri Lanka
+Sri Lanka,Dhananjaya DE SILVA,7d608e12,DM de Silva,Sri Lanka
+Sri Lanka,Dinesh CHANDIMAL,8dd02a98,LD Chandimal,Sri Lanka
+Sri Lanka,Janith LIYANAGE,84212ffb,J Liyanage,Sri Lanka
+Sri Lanka,Kumar SANGAKKARA,6b71e6cf,KC Sangakkara,Sri Lanka
+Sri Lanka,Kusal MENDIS,5d1e7582,BKG Mendis,Sri Lanka
+Sri Lanka,Kusal PERERA,f21043a5,MDKJ Perera,Sri Lanka
+Sri Lanka,Lahiru THIRIMANNE,c5928dec,HDRL Thirimanne,Sri Lanka
+Sri Lanka,Mahela JAYAWARDENE,d18f9182,DPMD Jayawardene,Sri Lanka
+Sri Lanka,Marvan ATAPATTU,8a686d30,MS Atapattu,Sri Lanka
+Sri Lanka,Niroshan DICKWELLA,45963d9e,N Dickwella,Sri Lanka
+Sri Lanka,Pathum NISSANKA,8ee36b18,P Nissanka,Sri Lanka
+Sri Lanka,Romesh KALUWITHARANA,,,
+Sri Lanka,Russel ARNOLD,cccdde80,RP Arnold,Sri Lanka
+Sri Lanka,Sadeera SAMARAWICKRAMA,9ab2914d,S Samarawickrama,Sri Lanka
+Sri Lanka,Sanath JAYASURIYA,f233bbb4,ST Jayasuriya,Sri Lanka
+Sri Lanka,Thilina KANDAMBY,488b7e1b,SHT Kandamby,Sri Lanka
+Sri Lanka,Tillakaratne DILSHAN,5bdcdb72,TM Dilshan,Sri Lanka
+Sri Lanka,Upul THARANGA,7ed9fd56,WU Tharanga,Sri Lanka
+USA,Aaron JONES,17aa4f1d,Aaron Jones,United States of America
+USA,Monank PATEL,25d7f1ac,MD Patel,United States of America
+USA,Steven TAYLOR,a9231c3f,SR Taylor,United States of America
+United Arab Emirates,Vritya ARAVIND,cddafe26,V Aravind,United Arab Emirates
+West Indies,Andre RUSSELL,bbd41817,AD Russell,West Indies
+West Indies,Brian LARA,d5403021,BC Lara,West Indies
+West Indies,Carl HOOPER,,,
+West Indies,Chris GAYLE,db584dad,CH Gayle,West Indies
+West Indies,Darren BRAVO,14b14cd8,DM Bravo,West Indies
+West Indies,Evin LEWIS,0ebfb1ad,E Lewis,West Indies
+West Indies,Johnson CHARLES,09a9d073,J Charles,West Indies
+West Indies,Keacy CARTY,6020a3c6,KU Carty,West Indies
+West Indies,Kieron POLLARD,a757b0d8,KA Pollard,West Indies
+West Indies,Lendl SIMMONS,89f64c19,LMP Simmons,West Indies
+West Indies,Marlon SAMUELS,f846de6a,MN Samuels,West Indies
+West Indies,Nicholas POORAN,3241e3fd,N Pooran,West Indies
+West Indies,Ramnaresh SARWAN,36d33dd0,RR Sarwan,West Indies
+West Indies,Ricardo POWELL,33a50ecf,RL Powell,West Indies
+West Indies,Runako MORTON,2f8a9682,RS Morton,West Indies
+West Indies,Shai HOPE,1fc6ef83,SD Hope,West Indies
+West Indies,Sherfane RUTHERFORD,d014d5ac,SE Rutherford,West Indies
+West Indies,Shimron HETMYER,48a1d7b7,SO Hetmyer,West Indies
+West Indies,Shivnarine CHANDERPAUL,881a9bdd,S Chanderpaul,West Indies
+West Indies,Wavell HINDS,60beb01b,WW Hinds,West Indies
+Zimbabwe,Alistair CAMPBELL,,,
+Zimbabwe,Andy FLOWER,,,
+Zimbabwe,Brendan TAYLOR,53597be1,BRM Taylor,Zimbabwe
+Zimbabwe,Craig ERVINE,c96311d4,CR Ervine,Zimbabwe
+Zimbabwe,Elton CHIGUMBURA,d2babdd5,E Chigumbura,Zimbabwe
+Zimbabwe,Grant FLOWER,348195ea,GW Flower,Zimbabwe
+Zimbabwe,Hamilton MASAKADZA,31fbf891,H Masakadza,Zimbabwe
+Zimbabwe,Sean WILLIAMS,afe57f7a,SC Williams,Zimbabwe
+Zimbabwe,Sikandar RAZA,26d041c4,Sikandar Raza,Zimbabwe
+Zimbabwe,Stuart CARLISLE,,,
+Zimbabwe,Vusi SIBANDA,0fdabe05,V Sibanda,Zimbabwe
