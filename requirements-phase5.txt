@@ -1,2 +1,0 @@
--r requirements-wp.txt
-xgboost==3.2.0

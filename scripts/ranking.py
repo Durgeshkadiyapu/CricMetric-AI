@@ -123,7 +123,7 @@ def state(data):
     wp = data/"wp_evaluation"
     path = data/"state/deliveries.parquet"
     if hashlib.sha256(path.read_bytes()).hexdigest()!=json.loads((wp/"run.json").read_text())["input_sha256"]:
-        raise ValueError("Rerun Phase 3 on this snapshot")
+        raise ValueError("Run scripts/evaluate_wp.py on this snapshot")
     cols = KEY+[ID,"non_striker_id","delivery","batting_team","match_winner","year","world_cup","is_legal",
                 "runs_off_bat","extras","wides","noballs","wicket_type","dismissed_id",
                 "second_dismissed_id","bowler_wickets","wickets_on_ball","wickets_before",
@@ -346,7 +346,7 @@ def diagnostics(base,a,t,names,old,options=None,extra=None):
             top50=len(set(left[left<=50].index)&set(right[right<=50].index)),
             median_move=delta.median(),max_move=delta.max(),
             leader=alternative.batter.loc[right.idxmin()]))
-    compare("phase4" if options else "historical",old.dropna(subset=["FINAL_RANK"]))
+    compare("baseline" if options else "historical",old.dropna(subset=["FINAL_RANK"]))
     for label, alt in (extra or {}).items():
         compare(label, alt)
     for u in range(25,46,5):
@@ -421,7 +421,7 @@ def build(root=ROOT,out=None):
     a,t = aggregate(x,z,m)
     z[KEY+["delivery",ID,"pre","post","credited","wpa","residual"]].to_parquet(out/"events.parquet",index=False)
     check.to_csv(out/"reconciliation.csv")
-    scores.replace({"model":{"post":"innings_logistic","logistic":"phase3_logistic"}}).to_csv(
+    scores.replace({"model":{"post":"innings_logistic","logistic":"pooled_logistic"}}).to_csv(
         out/"model_checks.csv",index=False)
     a[KEY+[ID,"wpa","credited","span"]].dropna(subset=["wpa"]).to_csv(out/"innings_wpa.csv",index=False)
     del x,z

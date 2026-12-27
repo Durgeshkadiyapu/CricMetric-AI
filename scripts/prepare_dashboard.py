@@ -10,11 +10,11 @@ import pandas as pd
 if __package__:
     from .compare_icc import dashboard_fit
     from .build_state import batting_appearances
-    from .phase5 import FEATURES, read
+    from .evaluate_rankings import FEATURES, read
 else:
     from compare_icc import dashboard_fit
     from build_state import batting_appearances
-    from phase5 import FEATURES, read
+    from evaluate_rankings import FEATURES, read
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,13 +25,13 @@ def sha(path):
 
 def build(root=ROOT, out=None):
     data = root/"data/processed"
-    research = data/"phase5"
+    research = data/"rankings"
     out = out or data/"dashboard"
     # Source hashes in inputs.json use the originating machine's separators.
     for filename, expected in json.loads((research/"inputs.json").read_text()).items():
         path = root/filename.replace("\\", "/")
         if sha(path) != expected:
-            raise ValueError(f"Phase 5 inputs changed: {path.name}. Rebuild the research tables first.")
+            raise ValueError(f"Ranking inputs changed: {path.name}. Rebuild the research tables first.")
     players = read(research/"master_player_features.csv")
     coverage = read(research/"coverage.csv")
     common = ["batter_id","batter","innings","wpa_innings",*[f"s{i}_innings" for i in range(1,5)]]
@@ -76,9 +76,9 @@ def build(root=ROOT, out=None):
     era["Era_difficulty"] = era.Runs_per_ball.mean()/era.Runs_per_ball
     era = era.rename_axis("Year").reset_index()
     icc = read(research/"icc_correlations.csv").query(
-        "version=='phase5' and target=='Rating' and field=='FINAL_SCORE'").iloc[0]
+        "version=='revised' and target=='Rating' and field=='FINAL_SCORE'").iloc[0]
     fit = read(research/"icc_metrics.csv").query(
-        "version=='phase5' and fold=='pooled' and model=='xgb'").iloc[0]
+        "version=='revised' and fold=='pooled' and model=='xgb'").iloc[0]
     wp = read(data/"ranking_review/model_checks.csv").query(
         "sample=='temporal' and segment=='all' and model=='innings_logistic'").iloc[0]
     meta = dict(ridge=dashboard_fit(players,research),matches=len(matches),events=n_events,start=matches.match_date.min(),

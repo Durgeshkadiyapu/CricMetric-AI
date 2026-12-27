@@ -1,14 +1,14 @@
-"""Offline regression tests for the separate Phase 5 candidate."""
+"""Offline regression tests for ranking evaluation."""
 import unittest
 
 import numpy as np
 import pandas as pd
 
-from scripts import phase5 as p
+from scripts import evaluate_rankings as p
 from scripts import ranking as rk
 
 DATA = rk.ROOT/"data/processed"
-OUT = DATA/"phase5"
+OUT = DATA/"rankings"
 ID = rk.ID
 
 
@@ -42,7 +42,7 @@ class Rules(unittest.TestCase):
         self.assertTrue(m[m.Player.eq("Saeed ANWAR")][ID].isna().all())
 
 
-@unittest.skipUnless((OUT/"inputs.json").exists(),"Run scripts/phase5.py first")
+@unittest.skipUnless((OUT/"inputs.json").exists(),"Run scripts/evaluate_rankings.py first")
 class Snapshot(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -69,7 +69,7 @@ class Snapshot(unittest.TestCase):
         self.assertTrue(s.FINAL_SCORE.rank(method="min",ascending=False).eq(s.FINAL_RANK).all())
         ranks = p.read(OUT/"scenario_ranks.csv").set_index(ID).loc[s.index]
         np.testing.assert_array_equal(ranks.weights_35_35_30,s.FINAL_RANK)
-        np.testing.assert_array_equal(ranks.phase4,self.old.FINAL_RANK)
+        np.testing.assert_array_equal(ranks.baseline,self.old.FINAL_RANK)
         self.assertEqual(ranks.filter(regex="^omit_").shape[1],31)
         for label,row in p.read(OUT/"stability.csv").set_index("scenario").iterrows():
             alt = ranks[label]

@@ -5,7 +5,7 @@ import pandas as pd
 
 from scripts import ranking as rk
 from scripts.build_state import batting_totals, read_match, prepare
-from scripts.phase5 import contested, entries, read
+from scripts.evaluate_rankings import contested, entries, read
 
 DATA = rk.ROOT/"data/processed"
 
@@ -76,8 +76,8 @@ class Participation(unittest.TestCase):
 
 class Snapshot(unittest.TestCase):
     def test_opportunities_and_coverage(self):
-        s = read(DATA/"phase5/master_player_features.csv").set_index("batter_id")
-        c = read(DATA/"phase5/coverage.csv").set_index("batter_id").loc[s.index]
+        s = read(DATA/"rankings/master_player_features.csv").set_index("batter_id")
+        c = read(DATA/"rankings/coverage.csv").set_index("batter_id").loc[s.index]
         b = read(DATA/"state/batting.csv").set_index("batter_id").loc[s.index]
         np.testing.assert_array_equal(s.innings,b.innings)
         np.testing.assert_array_equal(c.innings,s.innings)

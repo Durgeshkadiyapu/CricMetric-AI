@@ -1,8 +1,20 @@
-# Phase 5C | Batting appearances and evidence coverage
+# Match data and batting appearances
 
-> Historical research record. Release status refers to this phase. See the [current local workflow and results](README.md).
+The input is the [Cricsheet Original CSV format](https://cricsheet.org/format/csv_original/), one men's ODI per match ID in data/raw/odis. Place the corresponding World Cup subset in data/raw/worldcup. Its filenames supply a membership flag, never additional deliveries. Use the same snapshot for comparisons. The state tests use specific historical match files. Keep the raw match directories available when running the full test suite.
 
-The research candidate at data/processed/phase5 uses the corrected innings counts. The Phase 4 and Phase 5 reports describe earlier snapshots. Historical application data and the dashboard remain unchanged. No weights, selection rules or player-specific adjustments changed.
+## Tables in data/processed/state
+
+- **matches.csv** has one row per match. Dates use the first listed day. Final recorded target runs and target balls are metadata, not available at every earlier point in the match. Overs use cricket notation, so 26.1 is 157 legal balls. Team totals include pre- and post-innings penalties outside delivery records. Missing innings are blank. A tie stays a tie even when an eliminator is recorded.
+- **deliveries.parquet** retains every recorded event in source order. Use match_id, innings and delivery as the key. over_num and ball_num describe the source sequence, not a legal-ball clock. Use regulation for innings 1 and 2. The match winner and batting_team_won are outcomes. Ties, no-results and super overs have null binary labels. Never include labels, exclusion reasons, innings_end or identifiers in predictors. Use an explicit predictor list.
+- **batting.csv** aggregates regulation runs, balls and actual dismissals by registry ID across all outcomes. Averages are null for no dismissals. The primary display name is the most frequent striker or partner label, breaking ties alphabetically. Aliases are for inspection. Labels can refer to more than one person. Read all IDs as strings. A non-striker dismissed without facing a ball can have zero balls and one dismissal.
+
+## State semantics
+
+runs_before, wickets_before and legal_before describe the state immediately before an event. cumulative_runs, cumulative_wickets and balls_bowled are post-event values. Wides and no-balls consume no legal ball. The historical batting convention excludes wides from balls faced and includes no-balls. Delivery extras already include on-delivery penalty runs. Separate pre-innings penalties enter the starting state, post-innings penalties enter only the match table total. No batter is credited with them.
+
+wickets_on_ball counts team dismissals, including run-outs and timed out, excluding retired hurt. Use dismissed_id and second_dismissed_id to attribute dismissals. player_dismissed and wicket_type preserve the original CSV fields. bowler_wickets excludes team-only dismissals. No attribution of win probability is computed here.
+
+state_eligible is a conservative coverage flag for later evaluation. A standard match requires an official binary result, no D/L, a known unrevised chase target and full quota, a consistent recorded over clock, and no off-delivery penalties. Exclude an entire match when a revised quota's effective time or an inconsistent over sequence cannot be reliably reconstructed. The match table records all applicable reasons. target is populated only in eligible second innings. Remaining runs and balls are nullable. Over-count discrepancies may reflect genuine umpiring or source anomalies. This rule trades coverage for certainty and is not evidence that every excluded row is unusable. All records remain available for descriptive purposes. Report the excluded population in subsequent model evaluation.
 
 ## Who counts as having batted?
 
@@ -35,30 +47,3 @@ Read coverage.csv by batter_id. first and last are observed batting dates, entry
 | S4 winning recovery | 117 |
 
 The four counts overlap. Of 474 players, 232 have evidence in all four, 148 lack one, 71 lack two, 18 lack three and five lack all four. The per-player counts s1_innings through s4_innings and missing_ppi_contexts identify these cases. Zero observations lead to the pooled prior with no experience credit. S3 is 29.49 for batters with no World Cup appearances. SK Patel, PJ Hughes, C Tear, Sharjeel Khan and AB Barath receive PPI 31.33 entirely from fallback estimates. Present them as having insufficient observed pressure evidence. Their numeric index values are not observed pressure performance.
-
-## Before and after
-
-Compared with the frozen Phase 5 candidate, 318 rounded scores changed, with a maximum absolute difference of 0.17. There were 32 upward and 37 downward movements and 405 unchanged ranks. The largest move was six places. The first 32 positions were unchanged. Changes outside the 55 affected players arise through shared priors, reference groups, imputation and normalization. Runs, balls, dismissals, raw averages, WPA, qualification, ICC targets and player folds agree with the prior snapshot. The role comparison on held-out players now has a late-minus-early gap of +0.54 percentage points for top credit and +0.72 for dominance. Average error across career thirds changes from 8.85 raw to 8.44 with the ten-dismissal prior.
-
-| Same 233 ICC targets and five player folds | Before | Corrected |
-|---|---:|---:|
-| Composite Spearman | 0.71741 | 0.71747 |
-| Linear MAE | 40.4842 | 40.4763 |
-| Linear R² | 0.72350 | 0.72355 |
-| XGBoost MAE | 42.5524 | 42.5127 |
-| XGBoost R² | 0.68868 | 0.69114 |
-
-The small differences are descriptive. These checks evaluate retrospective features and selected January targets, not future performance. No model choice was changed. The 19 weight variations retain at least nine of the top ten. Annual and World Cup omissions retain at least eight. A total of 132 players lose eligibility under one or more year exclusions. The 330 longevity comparisons continue to support retaining the existing formula. Mean annual rank movement is 7.25 places versus 7.38 when ten ENS percentage points move from runs to matched-scale log innings. Mean World Cup movement is 5.71 versus 5.83.
-
-The final-over diagnostic now includes deliveries starting with 294–299 completed legal balls in a standard chase. The previous post-delivery filter included the ball completing over 49. Terminal chase outcomes remain excluded. The grouped diagnostic covers 1,347 states instead of 1,718, candidate Brier loss 0.06978 versus 0.07283 previously. The chronological diagnostic covers 243 states instead of 310, Brier 0.06770 versus 0.07413. The populations differ. All other win-probability diagnostics and all event credits are unchanged.
-
-## Rebuild
-
-Use the existing Phase 5 environment with requirements-phase5.txt and local raw inputs. Run from the repository root.
-
-    python scripts/build_state.py
-    python scripts/ranking.py
-    python scripts/phase5.py
-    python -m unittest discover -s tests -v
-
-Use these commands when the matching Phase 3 outputs exist. For a new delivery snapshot, run scripts/evaluate_wp.py and scripts/report_wp.py after building state and before ranking. This correction leaves deliveries unchanged. Reuse the original match folds. See STATE.md and WP_VALIDATION.md for the source layout and eligibility policy. The candidate and validation results stay separate from the historical release.

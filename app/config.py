@@ -1,4 +1,4 @@
-"""Shared Phase 5C tables for the existing Streamlit pages and agent tools."""
+"""Shared ranking tables for the existing Streamlit pages and agent tools."""
 import hashlib
 import json
 from functools import lru_cache

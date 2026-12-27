@@ -32,5 +32,6 @@ data/processed/wp_evaluation/
 data/processed/ranking_review/
 
 data/processed/phase5/
+data/processed/rankings/
 .venv-app/
 .venv-research/

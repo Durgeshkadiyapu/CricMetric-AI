@@ -1,4 +1,4 @@
-"""Phase 3. Evaluate post-delivery win probability on the corrected ODI table."""
+"""Evaluate post-delivery win probability on the corrected ODI table."""
 from pathlib import Path
 import hashlib
 import json

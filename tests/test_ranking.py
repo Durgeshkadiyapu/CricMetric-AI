@@ -30,7 +30,7 @@ class Attribution(unittest.TestCase):
         self.assertEqual(norm(pd.Series([2,2])).tolist(),[50.,50.])
 
 
-@unittest.skipUnless((OUT/"stability.csv").exists(),"Build the Phase 4 review first")
+@unittest.skipUnless((OUT/"stability.csv").exists(),"Run scripts/ranking.py first")
 class RankingSnapshot(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

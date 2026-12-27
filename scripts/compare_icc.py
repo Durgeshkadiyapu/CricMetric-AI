@@ -12,9 +12,9 @@ from sklearn.preprocessing import StandardScaler
 from xgboost import XGBRegressor
 
 if __package__:
-    from .phase5 import FEATURES, read
+    from .evaluate_rankings import FEATURES, read
 else:
-    from phase5 import FEATURES, read
+    from evaluate_rankings import FEATURES, read
 
 
 def sample(players, research):
@@ -76,8 +76,8 @@ def compare(research, out):
                     train_mae=mean_absolute_error(y.iloc[tr],model.predict(a.iloc[tr])),
                     mae=mean_absolute_error(y.iloc[te],pred),r2=r2_score(y.iloc[te],pred)))
         for name,pred in preds.items():
-            if seed==42 and "phase5_"+name in labels:
-                np.testing.assert_allclose(pred,labels["phase5_"+name],rtol=0,atol=1e-5)
+            if seed==42 and "revised_"+name in labels:
+                np.testing.assert_allclose(pred,labels["revised_"+name],rtol=0,atol=1e-5)
             rows.append(dict(seed=seed,fold="pooled",model=name,n=len(y),
                 mae=mean_absolute_error(y,pred),rmse=np.sqrt(np.mean((y-pred)**2)),
                 r2=r2_score(y,pred),bias=(pred-y).mean()))
@@ -91,4 +91,4 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
-    compare(Path(__file__).resolve().parents[1]/"data/processed/phase5", parser.parse_args().output)
+    compare(Path(__file__).resolve().parents[1]/"data/processed/rankings", parser.parse_args().output)

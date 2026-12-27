@@ -1,4 +1,4 @@
-"""Rebuild the Phase 5 candidate from Phase 4's unchanged event ledger."""
+"""Evaluate the final rankings against the baseline and observed ICC ratings."""
 from pathlib import Path
 import hashlib
 import json
@@ -123,7 +123,7 @@ def evaluate(old, new, ratings, out):
     y = ratings.loc[ids,"Rating"]
     predictions = pd.DataFrame({"rating":y})
     metrics, correlations = [], []
-    for version, frame in [("phase4",old),("phase5",new)]:
+    for version, frame in [("baseline",old),("revised",new)]:
         for target in ["Rating","inclusive","overlap_years"]:
             series = ratings[target].dropna()
             for field in ["FINAL_SCORE","PPI","CFS","ENS","career_avg","career_runs"]:
@@ -150,13 +150,13 @@ def evaluate(old, new, ratings, out):
                     train_mae=mean_absolute_error(y.iloc[tr],fitted),train_r2=r2_score(y.iloc[tr],fitted)))
             metrics.append(dict(version=version,model=model,fold="pooled",n=len(y),
                 mae=mean_absolute_error(y,predictions[name]),r2=r2_score(y,predictions[name])))
-            if version == "phase5" and model == "xgb":
+            if version == "revised" and model == "xgb":
                 # Separate full-sample research fit. Never use it for reported CV scores.
                 reg.fit(X,y)
                 reg.save_model(out/"icc_xgb.json")
     if predictions.isna().any().any():
         raise ValueError("Incomplete held-out predictions")
-    for version in ["phase4","phase5"]:
+    for version in ["baseline","revised"]:
         predictions[version+"_xgb_minus_linear_abs_error"] = (
             (predictions[version+"_xgb"]-y).abs() - (predictions[version+"_linear"]-y).abs())
     predictions.to_csv(out/"icc_predictions.csv")
@@ -167,7 +167,7 @@ def evaluate(old, new, ratings, out):
 def build(root=rk.ROOT, out=None):
     data = root/"data/processed"
     state, review = data/"state", data/"ranking_review"
-    out = out or data/"phase5"
+    out = out or data/"rankings"
     out.mkdir(exist_ok=True,parents=True)
     cols = KEY+[ID,"delivery","non_striker_id","batting_team","year","world_cup","is_legal",
                 "runs_off_bat","wides","noballs","dismissed_id","second_dismissed_id","bowler_wickets",
@@ -176,7 +176,7 @@ def build(root=rk.ROOT, out=None):
     e = pd.read_parquet(review/"events.parquet")
     z = x[x.state_eligible].merge(e,on=KEY+[ID,"delivery"],validate="one_to_one")
     if len(z)!=len(e) or len(z)!=x.state_eligible.sum():
-        raise ValueError("Rebuild Phase 4 on matching data")
+        raise ValueError("Run scripts/ranking.py on the same data")
     m = read(state/"matches.csv").set_index("match_id")
     batting = read(state/"batting.csv").set_index(ID)
     names = batting.batter

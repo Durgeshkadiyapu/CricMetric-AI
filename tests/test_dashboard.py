@@ -1,4 +1,4 @@
-"""Offline integration tests for the Phase 5C dashboard."""
+"""Offline integration tests for the dashboard."""
 import importlib.util
 import sys
 from pathlib import Path
@@ -22,9 +22,9 @@ class SnapshotTests(unittest.TestCase):
         tied = p[p.FINAL_RANK.duplicated()].iloc[0]
         self.assertIn("Shared by",config.ranking_reason(tied,p))
         self.assertIn("Highest score",config.ranking_reason(p.iloc[0],p))
-        labels = ROOT/"data/processed/phase5/icc_predictions.csv"
+        labels = ROOT/"data/processed/rankings/icc_predictions.csv"
         if not labels.exists():
-            self.skipTest("Local Phase 5 research labels required")
+            self.skipTest("Local ICC evaluation labels required")
         import pandas as pd
         y = pd.read_csv(labels,dtype={"batter_id":str}).set_index("batter_id").rating.sort_index()
         x = p.set_index("batter_id")[m["features"]]
@@ -41,7 +41,7 @@ class SnapshotTests(unittest.TestCase):
         prediction = booster.predict(DMatrix(p[meta["features"]],nthread=1))
         effects = config.tree_contributions(p,meta)
         np.testing.assert_allclose(effects.sum(axis=1),prediction,atol=.001,rtol=0)
-        # Saved Phase 6B fit in snapshot order. Local additivity alone cannot
+        # Saved reference fit in snapshot order. Local additivity alone cannot
         # detect a reader that drops the intercept in both prediction paths.
         self.assertAlmostEqual(float(prediction[0]),875.744263,places=2)
 
