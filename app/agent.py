@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 import sys
 sys.path.append(os.path.dirname(__file__))
 from identities import Players, key
-from config import top_with_ties, icc_effects, icc_caption, ranking_reason, score_gap, snapshot
+from config import COMPONENT_LABELS, COMPARISON_METRICS, top_with_ties, icc_effects, icc_caption, ranking_reason, score_gap, snapshot
 from langchain_groq import ChatGroq
 from langchain.tools import tool
 from langchain_core.vectorstores import InMemoryVectorStore
@@ -83,12 +83,13 @@ def ranking_tool(metric: str, top_n: int = 10) -> str:
         return f"Invalid metric. Choose from: {valid_metrics}"
 
     top = top_with_ties(master_df,metric,top_n)
+    label = COMPARISON_METRICS[metric]
     ranks = top[metric].rank(method="min",ascending=False)
     result = []
     for idx, row in top.iterrows():
-        result.append(f"{int(ranks[idx])}. {row['batter']} — {metric}: {round(row[metric], 2)}")
+        result.append(f"{int(ranks[idx])}. {row['batter']} — {row[metric]:.2f}")
 
-    return f"Top {top_n} by {metric} (including ties):\n" + "\n".join(result)
+    return f"Top {top_n} by {label} (including ties):\n" + "\n".join(result)
 
 
 # ─── TOOL 3: SHAP EXPLAINER ───────────────────────────────────────────────────
@@ -104,7 +105,7 @@ def shap_explainer_tool(player_name: str, tree: bool = True) -> str:
     name = "XGBoost Tree SHAP" if tree else "Ridge centered contributions"
     result = [f"{name} for {player.batter}", icc_caption(player,meta,base,pred,tree)]
     for key,value in effects.sort_values(key=abs,ascending=False).items():
-        result.append(f"{key}: {value:+.4f} rating points")
+        result.append(f"{COMPONENT_LABELS[key]}: {value:+.4f} rating points")
     return "\n".join(result)
 
 
@@ -124,31 +125,26 @@ def head_to_head_tool(player1: str, player2: str) -> str:
         return "Choose two different batters."
     p1, p2 = records.loc[first], records.loc[second]
 
-    metrics = ['FINAL_SCORE', 'PPI', 'CFS', 'ENS',
-               's1_score', 's2_score', 's3_score', 's4_score',
-               'c1_score', 'c2_score', 'c3_score',
-               'career_avg', 'era_adj_avg']
-
     result = [f"Head to Head: {p1['batter']} (#{int(p1['FINAL_RANK'])}) vs {p2['batter']} (#{int(p2['FINAL_RANK'])})"]
     result.append(score_gap(p1,p2))
     for row in (p1,p2):
         result.append(f"{row.batter} · {int(row.career_runs)} recorded runs, {int(row.innings)} innings, "
                       f"strike rate {100*row.career_runs/row.balls:.2f}, WPA {row.total_wpa:+.4f}")
     result.append("Metric counts overlap and do not determine rank.")
-    result.append("-" * 60)
+    result.append("")
 
     p1_wins = 0
     p2_wins = 0
 
-    for metric in metrics:
+    for metric, label in COMPARISON_METRICS.items():
         v1 = round(p1[metric], 2)
         v2 = round(p2[metric], 2)
         winner = "←" if v1 > v2 else "→" if v2 > v1 else "="
         if v1 > v2: p1_wins += 1
         elif v2 > v1: p2_wins += 1
-        result.append(f"  {metric:20s}: {v1:6.2f} {winner} {v2:6.2f}")
+        result.append(f"  {label}: {v1:6.2f} {winner} {v2:6.2f}")
 
-    result.append("-" * 60)
+    result.append("")
     result.append(f"  {p1['batter']} wins: {p1_wins} metrics")
     result.append(f"  {p2['batter']} wins: {p2_wins} metrics")
 

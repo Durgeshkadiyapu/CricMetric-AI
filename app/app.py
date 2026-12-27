@@ -4,11 +4,12 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 import sys
+import re
 from pathlib import Path
 APP_DIR = str(Path(__file__).resolve().parent)
 if APP_DIR not in sys.path:
     sys.path.insert(0, APP_DIR)
-from config import top_with_ties, active_in_era, evidence, icc_effects, icc_caption, leaderboard, ranking_reason, score_gap, snapshot
+from config import COMPONENT_LABELS, COMPARISON_METRICS, top_with_ties, active_in_era, evidence, icc_effects, icc_caption, leaderboard, ranking_reason, score_gap, snapshot
 # ─── PAGE CONFIG ──────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="CricMetric AI",
@@ -32,7 +33,7 @@ st.markdown("""
     --accent-blue:   #4A9EFF;
     --text-primary:  #F0F4FF;
     --text-secondary:#8892A4;
-    --text-muted:    #4E5A6E;
+    --text-muted:    #94A3B8;
     --border:        #1E2A3E;
     --border-bright: #2A3A55;
     --positive:      #00D4AA;
@@ -170,7 +171,7 @@ hr {
     border-left: 3px solid var(--accent-teal);
     border-radius: var(--radius-md);
     padding: 0.9rem 1.2rem;
-    display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
 }
 .leader-banner-label {
     font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
@@ -191,16 +192,16 @@ hr {
     border-radius: var(--radius-md) !important;
 }
 
-[data-testid="metric-container"] {
+[data-testid="stMetric"] {
     background: var(--bg-surface); border: 1px solid var(--border);
-    border-radius: var(--radius-md); padding: 1rem 1.2rem !important;
+    border-radius: var(--radius-md); padding: 1rem 0.75rem !important;
 }
-[data-testid="metric-container"] label {
+[data-testid="stMetric"] label {
     font-size: 0.68rem !important; font-weight: 600 !important;
     letter-spacing: 0.1em !important; text-transform: uppercase !important;
     color: var(--text-muted) !important;
 }
-[data-testid="metric-container"] [data-testid="stMetricValue"] {
+[data-testid="stMetric"] [data-testid="stMetricValue"] {
     font-size: 1.6rem !important; font-weight: 800 !important;
     color: var(--text-primary) !important; letter-spacing: -0.02em !important;
 }
@@ -289,6 +290,22 @@ hr {
     border-top: 1px solid var(--border);
     font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.04em;
 }
+[data-testid="stSidebar"] .stRadio label p,
+[data-testid="stMetricValue"] { color: var(--text-primary) !important; }
+[data-testid="stCaptionContainer"] p, [data-testid="stCaptionContainer"] { color: var(--text-muted) !important; opacity: 1; }
+.era-grid {
+    display: grid; gap: 1rem; margin-top: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+}
+@media (max-width: 760px) {
+    .block-container { padding-inline: 1rem; }
+    .leader-banner { display: grid; grid-template-columns: 1fr 1fr; }
+    .leader-banner > :first-child { grid-column: 1 / -1; }
+    .leader-banner > :nth-child(2) { display: none; }
+    .validation-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .era-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .stat-card { padding: 0.8rem; }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -349,7 +366,7 @@ with st.sidebar:
             <span style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; color:#00D4AA;
                          background:rgba(0,212,170,0.12); padding:2px 6px; border-radius:4px;">AI</span>
         </div>
-        <div style="font-size:0.72rem; color:#4E5A6E; letter-spacing:0.04em;">
+        <div style="font-size:0.72rem; color:#94A3B8; letter-spacing:0.04em;">
             Context-Aware ODI Batter Rankings
         </div>
     </div>
@@ -368,10 +385,10 @@ with st.sidebar:
     st.markdown('<div class="section-heading">Dataset</div>', unsafe_allow_html=True)
     st.markdown(f"""
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
-        <div><div style="font-size:1rem;font-weight:800;color:#F0F4FF;">{count}</div><div style="font-size:0.65rem;color:#4E5A6E;">Batters</div></div>
-        <div><div style="font-size:1rem;font-weight:800;color:#F0F4FF;">{meta['matches']:,}</div><div style="font-size:0.65rem;color:#4E5A6E;">Matches</div></div>
-        <div><div style="font-size:1rem;font-weight:800;color:#F0F4FF;">{meta['events']/1e6:.1f}M</div><div style="font-size:0.65rem;color:#4E5A6E;">Deliveries</div></div>
-        <div><div style="font-size:1rem;font-weight:800;color:#F0F4FF;">{meta['start'][:4]}–{meta['end'][2:4]}</div><div style="font-size:0.65rem;color:#4E5A6E;">Coverage</div></div>
+        <div><div style="font-size:1rem;font-weight:800;color:#F0F4FF;">{count}</div><div style="font-size:0.65rem;color:#94A3B8;">Batters</div></div>
+        <div><div style="font-size:1rem;font-weight:800;color:#F0F4FF;">{meta['matches']:,}</div><div style="font-size:0.65rem;color:#94A3B8;">Matches</div></div>
+        <div><div style="font-size:1rem;font-weight:800;color:#F0F4FF;">{meta['events']:,}</div><div style="font-size:0.65rem;color:#94A3B8;">Deliveries</div></div>
+        <div><div style="font-size:1rem;font-weight:800;color:#F0F4FF;">{meta['start'][:4]}–{meta['end'][2:4]}</div><div style="font-size:0.65rem;color:#94A3B8;">Coverage</div></div>
     </div>
     """, unsafe_allow_html=True)
     st.caption(f"{period} · Incomplete coverage, including no Afghanistan matches. Figures cover recorded ODIs only.")
@@ -383,7 +400,7 @@ if page == "🏠  Overview":
     st.markdown(f"""
     <div class="home-hero">
         <div class="home-hero-eyebrow">ODI Batting Intelligence Platform</div>
-        <h1>Rankings built on<br><span>context,</span> not just runs.</h1>
+        <h1>ODI batting rankings<br><span>in context</span></h1>
         <p class="home-hero-sub">
             CricMetric AI compares {count} qualified batters across {meta['matches']:,} recorded ODIs
             using pressure performance, individual contributions and era-adjusted batting quality.
@@ -393,10 +410,10 @@ if page == "🏠  Overview":
 
     st.markdown(f"""
     <div class="validation-strip">
-        <div><div class="val-item-label">ICC Correlation</div><div class="val-item-value">r = {meta['pearson']:.3f}</div><div class="val-item-desc">{meta['targets']} January rating targets</div></div>
+        <div><div class="val-item-label">Score vs ICC rating</div><div class="val-item-value">r = {meta['pearson']:.3f}</div><div class="val-item-desc">{meta['targets']} January rating targets</div></div>
         <div><div class="val-item-label">Win Prob Model</div><div class="val-item-value">AUC {meta['auc']:.3f}</div><div class="val-item-desc">Innings logistic · 2022–25</div></div>
         <div><div class="val-item-label">Ridge R²</div><div class="val-item-value">{meta['ridge']['r2']:.3f}</div><div class="val-item-desc">ICC rating · 5 player folds</div></div>
-        <div><div class="val-item-label">Explainability</div><div class="val-item-value">35/35/30</div><div class="val-item-desc">Weighted rank score</div></div>
+        <div><div class="val-item-label">PPI / CFS / ENS</div><div class="val-item-value">35/35/30</div><div class="val-item-desc">Score weights (%)</div></div>
         <div><div class="val-item-label">Qualification</div><div class="val-item-value">{meta['cutoff']}</div><div class="val-item-desc">Non-wide balls faced</div></div>
     </div>
     """, unsafe_allow_html=True)
@@ -414,8 +431,8 @@ if page == "🏠  Overview":
             <ul>
                 <li><strong style="color:#F0F4FF">S1</strong> Setting a target, 3+ wickets down in the first 20 overs</li>
                 <li><strong style="color:#F0F4FF">S2</strong> Contested chase, overs 31–50, 20–80% pre-ball win probability</li>
-                <li><strong style="color:#F0F4FF">S3</strong> World Cup — ICC tournament matches</li>
-                <li><strong style="color:#F0F4FF">S4</strong> Chase recovery — early wickets in winning chases</li>
+                <li><strong style="color:#F0F4FF">S3</strong> Men's ODI World Cup matches</li>
+                <li><strong style="color:#F0F4FF">S4</strong> Winning chases, 3+ wickets down in the first 25 overs</li>
             </ul>
             <div class="pillar-highlight">{leader_row.batter} · S2 score {leader_row.s2_score:.2f} / 100</div>
         </div>
@@ -429,7 +446,7 @@ if page == "🏠  Overview":
             <p class="pillar-weight">Three measures of batting contribution</p>
             <p>Combines individual win probability changes with role-adjusted scoring contributions.</p>
             <ul>
-                <li><strong style="color:#F0F4FF">C1</strong> Total and per-innings WPA score</li>
+                <li><strong style="color:#F0F4FF">C1</strong> Win probability added (WPA), total and smoothed per innings</li>
                 <li><strong style="color:#F0F4FF">C2</strong> Top-scoring and team-adjusted win excess</li>
                 <li><strong style="color:#F0F4FF">C3</strong> Dominance relative to batting opportunity</li>
             </ul>
@@ -445,8 +462,8 @@ if page == "🏠  Overview":
             <p class="pillar-weight">Because 300 in 2003 ≠ 300 in 2023</p>
             <p>Adjusts the smoothed average for scoring conditions across the years each batter played.</p>
             <ul>
-                <li><strong style="color:#F0F4FF">E1</strong> Era-adjusted average — normalised to yearly rates</li>
-                <li><strong style="color:#F0F4FF">E2</strong> Career volume — log-scaled for sustained excellence</li>
+                <li><strong style="color:#F0F4FF">E1</strong> Smoothed average adjusted for yearly scoring rates</li>
+                <li><strong style="color:#F0F4FF">E2</strong> Recorded runs on a logarithmic scale</li>
                 <li><strong style="color:#F0F4FF">E3</strong> Opposition quality — era-adjusted bowling strength</li>
             </ul>
             <div class="pillar-highlight">{era_leader.batter} · Adjusted average {era_leader.era_adj_avg:.2f}</div>
@@ -481,12 +498,12 @@ if page == "🏠  Overview":
             y=[35, 35, 30],
             text=["PPI · 35%", "CFS · 35%", "ENS · 30%"],
             textposition="outside",
-            marker_color=[COLORS["red"], COLORS["orange"], COLORS["teal"]],
+            marker_color=[COLORS["teal"], COLORS["blue"], COLORS["orange"]],
         ))
         fig.update_layout(
             **plotly_layout(
                 height=280,
-                title=dict(text="Share of the composite score", font=dict(size=11), x=0),
+                title=dict(text="Composite score weights", font=dict(size=11), x=0),
                 yaxis=dict(visible=False,range=[0,45]),
                 showlegend=False,
             )
@@ -517,7 +534,9 @@ elif page == "🏆  Rankings":
     with f1: top_n   = st.slider("Show top N", 10, len(master_df), 100)
     with f2: min_ppi = st.slider("Min PPI", 0, 100, 0)
     with f3: min_cfs = st.slider("Min CFS", 0, 100, 0)
-    with f4: sort_by = st.selectbox("Sort by", ["FINAL_SCORE", "PPI", "CFS", "ENS"])
+    with f4:
+        sort_label = st.selectbox("Sort by", ["Final Score", "PPI", "CFS", "ENS"])
+        sort_by = "FINAL_SCORE" if sort_label == "Final Score" else sort_label
 
     filtered = leaderboard(master_df, sort_by, top_n, min_ppi, min_cfs)
     if filtered.empty:
@@ -529,7 +548,7 @@ elif page == "🏆  Rankings":
     st.markdown(f"""
     <div class="leader-banner">
         <div>
-            <div class="leader-banner-label">👑 Leading by {sort_by.replace('_',' ').title() if sort_by == 'FINAL_SCORE' else sort_by}</div>
+            <div class="leader-banner-label">👑 Leading by {sort_label}</div>
             <div class="leader-banner-name">{leader['batter']}</div>
         </div>
         <div style="border-left:1px solid #1E2A3E; height:36px;"></div>
@@ -556,8 +575,9 @@ elif page == "🏆  Rankings":
     )
 
     st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown('<div class="section-heading">Top 20 — Score Breakdown</div>', unsafe_allow_html=True)
     top20 = top_with_ties(filtered, sort_by, 20)
+    st.markdown(f'<div class="section-heading">Pillar scores by {sort_label} ({len(top20)} shown)</div>',
+                unsafe_allow_html=True)
     fig = go.Figure()
     for label, col, color in [("PPI", "PPI", COLORS["teal"]), ("CFS", "CFS", COLORS["blue"]), ("ENS", "ENS", COLORS["orange"])]:
         fig.add_trace(go.Bar(name=label, x=top20["batter"], y=top20[col], marker_color=color))
@@ -599,11 +619,12 @@ elif page == "🔍  Player Profile":
         with m1: st.metric("PPI",        f"{player['PPI']:.2f}")
         with m2: st.metric("CFS",        f"{player['CFS']:.2f}")
         with m3: st.metric("ENS",        f"{player['ENS']:.2f}")
-        with m4: st.metric("Observed Avg", f"{player['career_avg']:.2f}")
+        with m4: st.metric("Innings", int(player["innings"]))
 
         st.markdown("<br>", unsafe_allow_html=True)
+        st.caption(ranking_reason(player, master_df))
+        st.caption(evidence(player))
         col1, col2 = st.columns(2)
-
         with col1:
             st.markdown('<div class="section-heading">Radar Profile</div>', unsafe_allow_html=True)
             cats = ["PPI", "CFS", "ENS"]
@@ -626,23 +647,19 @@ elif page == "🔍  Player Profile":
             st.plotly_chart(fig_r, width="stretch")
 
         with col2:
-            st.markdown('<div class="section-heading">Situation Scores</div>', unsafe_allow_html=True)
+            st.markdown('<div class="section-heading">Component scores (0-100)</div>', unsafe_allow_html=True)
             situations = {
-                "S1 Early Collapse": player["s1_score"], "S2 Contested Chase":    player["s2_score"],
-                "S3 World Cup":      player["s3_score"], "S4 Chase Recovery": player["s4_score"],
-                "C1 WPA Score": player["c1_score"], "C2 Top-score Impact":  player["c2_score"],
-                "C3 Dominance":      player["c3_score"],
+                label + (" (pooled)" if key.startswith("s") and player[key[:2]+"_innings"] == 0 else ""): player[key]
+                for key, label in COMPONENT_LABELS.items()
             }
-            colors = [COLORS["teal"]] * 4 + [COLORS["blue"]] * 3
+            colors = [COLORS["teal"]] * 4 + [COLORS["blue"]] * 3 + [COLORS["orange"]] * 3
             fig_b = go.Figure(go.Bar(
                 x=list(situations.values()), y=list(situations.keys()),
                 orientation="h", marker_color=colors, marker_line_width=0,
             ))
-            fig_b.update_layout(**plotly_layout(height=380, xaxis=dict(range=[0, 100]), showlegend=False))
+            fig_b.update_layout(**plotly_layout(height=380, xaxis=dict(range=[0, 100]), yaxis=dict(autorange="reversed"), showlegend=False))
             st.plotly_chart(fig_b, width="stretch")
 
-        st.caption(ranking_reason(player, master_df))
-        st.caption(evidence(player))
         st.markdown('<div class="section-heading">Recorded Batting Statistics</div>', unsafe_allow_html=True)
         cs1, cs2, cs3 = st.columns(3)
         cs1.metric("Recorded Runs",          f"{int(player['career_runs']):,}")
@@ -653,7 +670,7 @@ elif page == "🔍  Player Profile":
                    f" · C1 is a normalized score · Opponent quality imputed for {player.imputed_run_share:.1%} of runs.")
         st.markdown("<br>", unsafe_allow_html=True)
         st.markdown('<div class="section-heading">ICC Rating Estimate</div>', unsafe_allow_html=True)
-        tree = st.checkbox("Compare with XGBoost Tree SHAP", value=False)
+        tree = st.checkbox("Show XGBoost Tree SHAP instead of Ridge", value=False)
         try:
             base, effects, pred = icc_effects(player, meta, tree)
             st.caption(("XGBoost · " if tree else "Ridge regression · ") +
@@ -662,9 +679,9 @@ elif page == "🔍  Player Profile":
                        "Each bar equals the fitted slope times the difference from the rated sample mean. "
                        "These associations do not establish cause.")
             effect_df = pd.DataFrame({
-                "Feature": effects.index,
+                "Feature": effects.index.map(COMPONENT_LABELS),
                 "Rating effect": effects.values,
-            }).sort_values("Rating effect", key=abs, ascending=False)
+            }).sort_values("Rating effect", key=abs)
             effect_colors = [COLORS["teal"] if x > 0 else COLORS["red"] for x in effect_df["Rating effect"]]
             fig_s = go.Figure(go.Bar(
                 x=effect_df["Rating effect"], y=effect_df["Feature"],
@@ -686,7 +703,7 @@ elif page == "⚔️  Head to Head":
     st.markdown("""
     <div class="page-header">
         <h1>Head to Head</h1>
-        <p>Compare any two batters across all context-aware metrics</p>
+        <p>Compare overall scores, pressure situations and batting records</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -721,7 +738,7 @@ elif page == "⚔️  Head to Head":
             </div>""", unsafe_allow_html=True)
 
         st.markdown("<br>", unsafe_allow_html=True)
-        st.markdown('<div class="section-heading">Full Profile Comparison</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-heading">Pillars and selected components</div>', unsafe_allow_html=True)
 
         categories = ["PPI","CFS","ENS","S1","S2","S3","S4","C1","C2","C3"]
         p1_vals = [p1["PPI"],p1["CFS"],p1["ENS"],p1["s1_score"],p1["s2_score"],p1["s3_score"],p1["s4_score"],p1["c1_score"],p1["c2_score"],p1["c3_score"]]
@@ -750,20 +767,11 @@ elif page == "⚔️  Head to Head":
         st.plotly_chart(fig_r, width="stretch")
 
         st.markdown('<div class="section-heading">Metric by Metric</div>', unsafe_allow_html=True)
-        metrics = {
-            "Final Score":      ("FINAL_SCORE","🏆"), "PPI":              ("PPI","🎯"),
-            "CFS":              ("CFS","⚡"),          "ENS":              ("ENS","📈"),
-            "S1 Early Collapse":("s1_score","🔴"),     "S2 Contested Chase":   ("s2_score","💀"),
-            "S3 World Cup":     ("s3_score","🏆"),     "S4 Chase Recovery":("s4_score","🔄"),
-            "C1 WPA Score":("c1_score","📊"),     "C2 Top-score Impact": ("c2_score","🎯"),
-            "C3 Dominance":     ("c3_score","👑"),     "Observed Average":   ("career_avg","📋"),
-            "Era Adj Average":  ("era_adj_avg","⏳"),  "Recorded Runs":      ("career_runs","🏏"),
-        }
         rows = []
-        for label, (col, icon) in metrics.items():
+        for col, label in COMPARISON_METRICS.items():
             v1, v2 = p1[col], p2[col]
             winner = player1 if v1 > v2 else player2 if v2 > v1 else "—"
-            rows.append({"Metric": f"{icon} {label}", player1: round(v1,2), player2: round(v2,2), "Winner": winner})
+            rows.append({"Metric": label, player1: round(v1,2), player2: round(v2,2), "Winner": winner})
         comp_df = pd.DataFrame(rows)
 
         def highlight_winner(row):
@@ -778,13 +786,13 @@ elif page == "⚔️  Head to Head":
         for player in (p1, p2):
             st.caption(f"{player.batter} · {evidence(player)} · Total WPA {player.total_wpa:+.3f}")
 
-        p1_wins = sum(1 for _, (col,_) in metrics.items() if p1[col] > p2[col])
-        p2_wins = sum(1 for _, (col,_) in metrics.items() if p2[col] > p1[col])
+        p1_wins = sum(1 for col in COMPARISON_METRICS if p1[col] > p2[col])
+        p2_wins = sum(1 for col in COMPARISON_METRICS if p2[col] > p1[col])
         st.markdown("<br>", unsafe_allow_html=True)
         w1, w2, w3 = st.columns(3)
         st.caption("Counts include overlapping metrics. Only weighted PPI, CFS and ENS determine the overall score.")
         w1.metric(f"{player1} wins", f"{p1_wins} metrics")
-        w2.metric("Tied",            f"{len(metrics)-p1_wins-p2_wins} metrics")
+        w2.metric("Tied",            f"{len(COMPARISON_METRICS)-p1_wins-p2_wins} metrics")
         w3.metric(f"{player2} wins", f"{p2_wins} metrics")
 
 
@@ -793,7 +801,7 @@ elif page == "⭐  Player Similarity":
 
     st.markdown(f"""
     <div class="page-header">
-        <h1>Player Similarity Network</h1>
+        <h1>Player Similarity</h1>
         <p>Explore cosine similarity across ten scoring inputs for {count} qualified ODI batters</p>
     </div>
     """, unsafe_allow_html=True)
@@ -855,8 +863,8 @@ elif page == "⭐  Player Similarity":
                     <div class="stat-card-value" style="color:#00D4AA;font-size:1.5rem;">
                         {sim_pct:.1f}%
                     </div>
-                    <div class="stat-card-sub">similarity</div>
-                    <div style="margin-top:0.5rem;font-size:0.72rem;color:#4E5A6E;">
+                    <div class="stat-card-sub">cosine similarity</div>
+                    <div style="margin-top:0.5rem;font-size:0.72rem;color:#94A3B8;">
                         Rank #{int(row['FINAL_RANK'])} · Score {row['FINAL_SCORE']:.2f}
                     </div>
                 </div>
@@ -908,7 +916,7 @@ elif page == "⭐  Player Similarity":
 
         st.markdown("<br>", unsafe_allow_html=True)
 
-        # full similarity network visualization
+        # Compare the five closest profiles on the full cosine scale.
         st.markdown('<div class="section-heading">Similarity Scores — Top 5 Matches</div>',
                     unsafe_allow_html=True)
 
@@ -919,12 +927,12 @@ elif page == "⭐  Player Similarity":
             marker_color=COLORS["teal"],
             marker_line_width=0,
             text=player_sim['similarity'].round(4),
-            textposition='outside',
-            textfont=dict(color="#8892A4", size=10),
+            textposition='inside',
+            textfont=dict(color="#080C16", size=12),
         ))
         fig2.update_layout(**plotly_layout(
-            height=300,
-            xaxis=dict(range=[0.9, 1.02], title="Cosine Similarity"),
+            height=300, yaxis=dict(autorange="reversed"),
+            xaxis=dict(range=[0, 1], title="Cosine similarity"),
         ))
         st.plotly_chart(fig2, width="stretch")
 
@@ -970,8 +978,8 @@ elif page == "📊  Era Explorer":
     </div>
     """, unsafe_allow_html=True)
 
-    periods = {"All years (2002–2026)":(2002,2026), "Pre-T20 (2002–2008)":(2002,2008),
-               "T20 Influence (2009–2015)":(2009,2015), "Modern (2016–2026)":(2016,2026)}
+    periods = {"All years (2002–2026)":(2002,2026), "2002–2008":(2002,2008),
+               "2009–2015":(2009,2015), "2016–2026":(2016,2026)}
     era_choice = st.selectbox("Era", list(periods))
     start, end = periods[era_choice]
     era_data = all_eras[all_eras.Year.between(start,end)]
@@ -979,7 +987,7 @@ elif page == "📊  Era Explorer":
     easiest = era_data.loc[era_data.Era_difficulty.idxmin()]
     st.caption("Rates use runs off the bat per six non-wide balls faced. The first and last dataset years are partial.")
 
-    tab1, tab2, tab3 = st.tabs(["Scoring Trends", "Era Difficulty", "Top Performers by Era"])
+    tab1, tab2, tab3 = st.tabs(["Scoring Trends", "Era Difficulty", "Active Batters"])
 
     with tab1:
         st.markdown(f'<div class="section-heading">Off-bat runs per six balls · {start}–{end}</div>', unsafe_allow_html=True)
@@ -992,15 +1000,15 @@ elif page == "📊  Era Explorer":
             fill="tozeroy", fillcolor="rgba(0,212,170,0.06)",
         ))
         for x0, x1, label, col in [
-            (2002, 2008, "Pre-T20",       "rgba(0,212,170,0.07)"),
-            (2009, 2015, "T20 Influence", "rgba(74,158,255,0.06)"),
-            (2016, 2026, "Modern",        "rgba(255,107,53,0.05)"),
+            (2002, 2008, "2002–08",       "rgba(0,212,170,0.07)"),
+            (2009, 2015, "2009–15", "rgba(74,158,255,0.06)"),
+            (2016, 2026, "2016–26",        "rgba(255,107,53,0.05)"),
         ]:
             if x1 < start or x0 > end:
                 continue
             fig.add_vrect(x0=x0-.5, x1=x1+.5, fillcolor=col,
                           annotation_text=label,
-                          annotation_font=dict(size=9, color="#4E5A6E"),
+                          annotation_font=dict(size=9, color="#94A3B8"),
                           annotation_position="top left")
         fig.update_layout(**plotly_layout(
             height=440,
@@ -1011,7 +1019,7 @@ elif page == "📊  Era Explorer":
         st.plotly_chart(fig, width="stretch")
 
         st.markdown(f"""
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:0.5rem;">
+        <div class="era-grid">
             <div class="stat-card"><div class="stat-card-label">Period rate</div><div class="stat-card-value">{6*era_data.runs.sum()/era_data.balls.sum():.2f}</div><div class="stat-card-sub">{start}–{end}</div></div>
             <div class="stat-card"><div class="stat-card-label">Peak scoring</div><div class="stat-card-value">{6*easiest.Runs_per_ball:.2f}</div><div class="stat-card-sub">{int(easiest.Year)}</div></div>
             <div class="stat-card"><div class="stat-card-label">Lowest scoring</div><div class="stat-card-value">{6*hardest.Runs_per_ball:.2f}</div><div class="stat-card-sub">{int(hardest.Year)}</div></div>
@@ -1020,7 +1028,7 @@ elif page == "📊  Era Explorer":
         """, unsafe_allow_html=True)
 
     with tab2:
-        st.markdown('<div class="section-heading">Era Difficulty Factor — Values above 1.0 mean harder scoring</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-heading">Era Difficulty Factor — Above 1 means a lower scoring rate</div>', unsafe_allow_html=True)
         bar_colors = [COLORS["teal"] if x > 1 else COLORS["red"] for x in era_data["Era_difficulty"]]
         fig2 = go.Figure(go.Bar(
             x=era_data["Year"], y=era_data["Era_difficulty"],
@@ -1028,8 +1036,8 @@ elif page == "📊  Era Explorer":
             text=era_data["Era_difficulty"].round(3), textposition="outside",
             textfont=dict(color="#8892A4", size=9),
         ))
-        fig2.add_hline(y=1.0, line_dash="dot", line_color="#4E5A6E",
-                       annotation_text="League average", annotation_font=dict(size=9))
+        fig2.add_hline(y=1.0, line_dash="dot", line_color="#94A3B8",
+                       annotation_text="Mean yearly scoring rate", annotation_font=dict(size=9))
         fig2.update_layout(**plotly_layout(
             height=440,
             xaxis=dict(title="Year"),
@@ -1041,22 +1049,25 @@ elif page == "📊  Era Explorer":
         with d1:
             st.markdown(f"""
             <div class="pillar-card">
-                <div class="pillar-tag tag-ppi">Hardest Year</div>
+                <div class="pillar-tag tag-ppi">Lowest scoring rate</div>
                 <h3>{int(hardest.Year)} — Factor {hardest.Era_difficulty:.4f}</h3>
                 <p>The lowest observed scoring rate in this selection. ENS compares it with the mean across all years.</p>
             </div>""", unsafe_allow_html=True)
         with d2:
             st.markdown(f"""
             <div class="pillar-card">
-                <div class="pillar-tag tag-ens">Easiest Year</div>
+                <div class="pillar-tag tag-ens">Highest scoring rate</div>
                 <h3>{int(easiest.Year)} — Factor {easiest.Era_difficulty:.4f}</h3>
                 <p>The highest observed scoring rate in this selection. Each batter’s adjustment uses their exposure by year.</p>
             </div>""", unsafe_allow_html=True)
 
     with tab3:
-        st.markdown('<div class="section-heading">ENS-Ranked Batters by Era</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-heading">Full-period ENS for batters active in the selected years</div>', unsafe_allow_html=True)
         era_top = active_in_era(master_df, timeline, start, end)
         st.dataframe(era_top[["batter","FINAL_RANK","FINAL_SCORE","ENS","era_adj_avg","career_runs"]].round(2),
+                     column_config={"batter": "Batter", "FINAL_RANK": "Overall rank",
+                                    "FINAL_SCORE": "Final score", "era_adj_avg": "Era-adjusted avg",
+                                    "career_runs": "Recorded runs"},
                      width="stretch", hide_index=True)
         st.caption("Top 15 by ENS including ties. Batters must have a recorded batting innings in the selected years. Scores and runs cover their full observed period.")
 # ─── PAGE: AI ASSISTANT ───────────────────────────────────────────────────────
@@ -1071,10 +1082,14 @@ elif page == "🤖  AI Assistant":
 
     st.markdown(f"""
     <div class="rising-info-box">
-        <strong>Powered by</strong> · LangChain with 8 verified data tools for statistics, rankings,
-        ICC model contributions, comparisons, similarity, timelines, eras and retrieval across {count} player cards.
+        Ask about any of the {count} qualified batters. Use a full name for shared surnames.
+        Statistics cover recorded matches from {period}, so career totals can differ.
     </div>
     """, unsafe_allow_html=True)
+
+    def show_answer(text):
+        # Escape list markers so Markdown preserves the numeric ranks in a tie.
+        st.markdown(re.sub(r"^(\d+)\.(?= )", r"\1\\.", text, flags=re.MULTILINE))
 
     # example questions
     st.markdown('<div class="section-heading">Example Questions</div>', 
@@ -1110,7 +1125,10 @@ elif page == "🤖  AI Assistant":
     # display chat history
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
-            st.write(msg["content"])
+            if msg["role"] == "assistant":
+                show_answer(msg["content"])
+            else:
+                st.write(msg["content"])
 
     # chat input
     prefill = st.session_state.pop('prefill', '')
@@ -1145,7 +1163,7 @@ elif page == "🤖  AI Assistant":
                 except Exception as e:
                     answer = "The assistant is unavailable. Check the local chat configuration or try again later."
                 
-                st.write(answer)
+                show_answer(answer)
                 st.session_state.messages.append({
                     "role": "assistant", "content": answer
                 })

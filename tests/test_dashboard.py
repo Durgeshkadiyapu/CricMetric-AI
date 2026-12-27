@@ -45,6 +45,21 @@ class SnapshotTests(unittest.TestCase):
         # detect a reader that drops the intercept in both prediction paths.
         self.assertAlmostEqual(float(prediction[0]),875.744263,places=2)
 
+    def test_displayed_components_and_rates(self):
+        import numpy as np
+        p, _, timeline, eras, meta = config.snapshot()
+        cols = meta["features"]
+        for name, keys, weights in [
+            ("PPI", cols[:4], (.25, .30, .25, .20)),
+            ("CFS", cols[4:7], (.40, .35, .25)),
+            ("ENS", cols[7:], (.35, .30, .35)),
+        ]:
+            score = sum(p[key] * weight for key, weight in zip(keys, weights))
+            np.testing.assert_allclose(p[name], score, atol=.0050001, rtol=0)
+        np.testing.assert_array_equal(p.innings, p.batter_id.map(timeline.batter_id.value_counts()))
+        np.testing.assert_allclose(eras.Runs_per_ball, eras.runs / eras.balls)
+        np.testing.assert_allclose(eras.Era_difficulty, eras.Runs_per_ball.mean() / eras.Runs_per_ball)
+
     def test_stable_cutoffs(self):
         import pandas as pd
         frame = pd.DataFrame({"score":[7,9,7,6,7]},index=list("abcde"))
@@ -85,6 +100,8 @@ class DashboardTests(unittest.TestCase):
 
     def test_rankings(self):
         a = self.go(1)
+        a.slider[0].set_value(10).run()
+        self.assertIn(f"({len(a.dataframe[0].value)} shown)", str([x.value for x in a.markdown]))
         a.slider[0].set_value(38).run()
         self.assertEqual(len(a.dataframe[0].value), 39)
         a.slider[1].set_value(100).run()
@@ -95,7 +112,8 @@ class DashboardTests(unittest.TestCase):
         for key in a.selectbox[0].options:
             a.selectbox[0].set_value(key).run()
             table = a.dataframe[0].value
-            expected = self.p.sort_values(key, ascending=False, kind="stable")
+            field = "FINAL_SCORE" if key == "Final Score" else key
+            expected = self.p.sort_values(field, ascending=False, kind="stable")
             self.assertEqual(table.Batter.tolist(), expected.batter.tolist())
             self.assertEqual(table.Rank.tolist(), expected.FINAL_RANK.tolist())
 
@@ -105,6 +123,10 @@ class DashboardTests(unittest.TestCase):
             a.selectbox[0].set_value(name).run()
             self.assertFalse(a.exception or a.warning)
             self.assertEqual(len(a.get("plotly_chart")), 3)
+        import json
+        bars = json.loads(a.get("plotly_chart")[1].proto.spec)["data"][0]
+        self.assertEqual(len(bars["y"]), 10)
+        self.assertEqual(sum("(pooled)" in label for label in bars["y"]), 4)
         self.assertIn("Ridge regression", str([x.value for x in a.caption]))
         a.checkbox[0].check().run()
         self.assertFalse(a.exception or a.warning)

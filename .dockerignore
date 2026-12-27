@@ -1,5 +1,8 @@
 **
 !Dockerfile
+!.streamlit/
+.streamlit/*
+!.streamlit/config.toml
 !requirements.txt
 !app/
 app/*

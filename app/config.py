@@ -12,6 +12,22 @@ RAW_PATH = ROOT/"data/raw"
 DASHBOARD = DATA_PATH/"dashboard"
 
 
+COMPONENT_LABELS = {
+    "s1_score": "S1 Early collapse", "s2_score": "S2 Contested chase",
+    "s3_score": "S3 World Cup", "s4_score": "S4 Chase recovery",
+    "c1_score": "C1 WPA", "c2_score": "C2 Top-score impact", "c3_score": "C3 Dominance",
+    "era_adj_avg_norm": "E1 Adjusted average", "volume_norm": "E2 Run volume",
+    "opp_quality_norm": "E3 Opposition",
+}
+# Both comparison views count the same rows. Only the three pillars set the final score.
+COMPARISON_METRICS = {
+    "FINAL_SCORE": "Final score", "PPI": "PPI", "CFS": "CFS", "ENS": "ENS",
+    **{k: v for k, v in COMPONENT_LABELS.items() if k.endswith("_score")},
+    "career_avg": "Observed average", "era_adj_avg": "Era-adjusted average",
+    "career_runs": "Recorded runs",
+}
+
+
 def checked_bytes(folder, name, digest):
     data = (folder/name).read_bytes()
     if hashlib.sha256(data).hexdigest() != digest:

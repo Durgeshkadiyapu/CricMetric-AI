@@ -84,6 +84,9 @@ class ChatTests(unittest.TestCase):
         self.assertIn("58.47",self.ask("And his average?",[("user","Virat Kohli stats")]))
         self.assertIn("name one",self.ask("his average?",[("user","Kohli vs Dhoni")]))
         self.assertIn("58.47",self.ask("Kohli average"))
+        comparison = self.ask("Compare MS Dhoni and AB de Villiers")
+        self.assertIn("Recorded runs", comparison)
+        self.assertNotIn("s2_score", comparison)
         self.assertEqual(len(self.a.ranking_tool.invoke(dict(metric="FINAL_SCORE",top_n=38)).splitlines()),40)
 
     def test_generated_content_never_overrides_record(self):
@@ -116,7 +119,7 @@ class ChatTests(unittest.TestCase):
         self.addCleanup(cache_resource.clear)
         page = AppTest.from_file(str(ROOT/"app/app.py"),default_timeout=120).run()
         page.radio[0].set_value(page.radio[0].options[6]).run()
-        for i,expected in enumerate(["SR Tendulkar (#5)","Top 5 by s2_score","AB de Villiers (#2)",
+        for i,expected in enumerate(["SR Tendulkar (#5)","Top 5 by S2 Contested chase","AB de Villiers (#2)",
                                    "Most similar batters to V Kohli","Era Analysis for 2015","C3 combines"]):
             page.button(key=f"ex_{i}").click().run()
             self.assertFalse(page.exception)
